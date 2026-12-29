@@ -44,20 +44,27 @@
   // Keep the landing page and documentation theme in sync across the same origin.
   function syncSharedTheme() {
     const themeKey = "solutionama-theme";
-    const savedTheme = localStorage.getItem(themeKey);
-    const desiredScheme = savedTheme === "dark" ? "slate" : "default";
-    const paletteInput = document.querySelector('input[data-md-color-scheme="' + desiredScheme + '"]');
-    if (paletteInput && !paletteInput.checked) {
-      paletteInput.checked = true;
-      paletteInput.dispatchEvent(new Event("change", { bubbles: true }));
-    }
-    document.querySelectorAll("input[data-md-color-scheme]").forEach(function (input) {
+    const desiredScheme = localStorage.getItem(themeKey) === "dark" ? "slate" : "default";
+    const inputs = document.querySelectorAll('input[name="__palette"][data-md-color-scheme]');
+    inputs.forEach(function (input) {
+      if (input.dataset.solutionamaThemeBound === "1") return;
+      input.dataset.solutionamaThemeBound = "1";
       input.addEventListener("change", function () {
         if (input.checked) localStorage.setItem(themeKey, input.dataset.mdColorScheme === "slate" ? "dark" : "light");
       });
     });
+    const desiredInput = document.querySelector('input[name="__palette"][data-md-color-scheme="' + desiredScheme + '"]');
+    if (desiredInput && !desiredInput.checked) desiredInput.click();
   }
-  syncSharedTheme();
-  if (typeof document$ !== "undefined" && document$ && document$.subscribe) document$.subscribe(render);
-  else document.addEventListener("DOMContentLoaded", render);
+  if (typeof document$ !== "undefined" && document$ && document$.subscribe) {
+    document$.subscribe(function () {
+      syncSharedTheme();
+      render();
+    });
+  } else {
+    document.addEventListener("DOMContentLoaded", function () {
+      syncSharedTheme();
+      render();
+    });
+  }
 })();
