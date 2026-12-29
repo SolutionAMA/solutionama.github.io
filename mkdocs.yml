@@ -46,9 +46,8 @@ nav:
       - Overview: design/index.md
   - Projects:
       - Overview: projects/index.md
-  # TEST: temporarily omitted to verify Korean fallback in the English navigation.
-  # - Resources:
-  #     - Overview: resources/index.md
+  - Resources:
+      - Overview: resources/index.md
 
 markdown_extensions:
   - admonition
