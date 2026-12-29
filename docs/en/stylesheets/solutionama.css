@@ -3,12 +3,26 @@ html { scrollbar-gutter: stable; }
 body { overflow-x: clip; }
 .md-grid { max-width: 96rem; }
 .md-content { max-width: none; min-width: 0; }
+/* Keep the content column fixed whether a page has a table of contents or not. */
+.md-main__inner { position: relative; }
+.md-content { margin-right: 13.3rem; }
+.md-sidebar--secondary {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 12.1rem;
+  margin-left: 0;
+}
 .md-content__inner { max-width: none; padding: 0 1.2rem 3rem; }
 .md-nav--primary > .md-nav__title { display: none; }
 .md-nav--primary .md-nav__item--nested > .md-nav {
   margin-left: .45rem;
   padding-left: .7rem;
   border-left: 1px solid var(--md-default-fg-color--lightest);
+}
+@media (max-width: 76.1875em) {
+  .md-content { margin-right: 0; }
+  .md-sidebar--secondary { display: none; }
 }
 @media (max-width: 760px) {
   .md-grid { max-width: 100%; }
