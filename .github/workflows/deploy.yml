@@ -34,10 +34,12 @@ jobs:
         run: |
           YEAR="$(TZ=Asia/Seoul date +%Y)"
           sed -i -E "s/(&copy; )[0-9]{4}/\\1${YEAR}/" mkdocs.yml mkdocs.ko.yml
+      - name: Generate JSON-driven bilingual navigation
+        run: python scripts/build_language_nav.py
       - name: Build English site
-        run: python -m mkdocs build --config-file mkdocs.yml --clean --strict
+        run: python -m mkdocs build --config-file mkdocs.generated.yml --clean --strict
       - name: Build Korean site
-        run: python -m mkdocs build --config-file mkdocs.ko.yml --strict
+        run: python -m mkdocs build --config-file mkdocs.ko.generated.yml --strict
       - name: Add language selection homepage
         run: cp site-root/index.html site/index.html
       - name: Verify generated sites
