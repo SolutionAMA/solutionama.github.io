@@ -43,7 +43,8 @@
           if (!page) return;
           anchor.href = page.ko;
           const label = anchor.querySelector(".md-ellipsis") || anchor;
-          const text = page.koLabel;
+          const originalText = label.textContent.trim();
+          const text = originalText === "Overview" ? "개요" : page.koLabel;
           if (label) label.textContent = text;
         } catch (_) {}
       });
