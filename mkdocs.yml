@@ -1,5 +1,5 @@
 site_name: SolutionAMA
-site_url: https://solutionama.github.io/
+site_url: https://solutionama.com/
 site_description: A practical environment for discovering, designing, developing, and sharing solutions.
 site_author: SolutionAMA
 copyright: "&copy; 2026 SolutionAMA. All rights reserved."
@@ -44,11 +44,6 @@ nav:
       - Overview: projects/index.md
   - Resources:
       - Overview: resources/index.md
-  - 홈: ko/index.md
-  - 소개: ko/about/index.md
-  - 설계와 개발: ko/design/index.md
-  - 프로젝트: ko/projects/index.md
-  - 자료실: ko/resources/index.md
 
 markdown_extensions:
   - admonition
