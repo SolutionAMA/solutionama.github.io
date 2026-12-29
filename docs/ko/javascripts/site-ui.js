@@ -41,6 +41,23 @@
       notice.remove();
     });
   }
+  // Keep the landing page and documentation theme in sync across the same origin.
+  function syncSharedTheme() {
+    const themeKey = "solutionama-theme";
+    const savedTheme = localStorage.getItem(themeKey);
+    const desiredScheme = savedTheme === "dark" ? "slate" : "default";
+    const paletteInput = document.querySelector('input[data-md-color-scheme="' + desiredScheme + '"]');
+    if (paletteInput && !paletteInput.checked) {
+      paletteInput.checked = true;
+      paletteInput.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    document.querySelectorAll("input[data-md-color-scheme]").forEach(function (input) {
+      input.addEventListener("change", function () {
+        if (input.checked) localStorage.setItem(themeKey, input.dataset.mdColorScheme === "slate" ? "dark" : "light");
+      });
+    });
+  }
+  syncSharedTheme();
   if (typeof document$ !== "undefined" && document$ && document$.subscribe) document$.subscribe(render);
   else document.addEventListener("DOMContentLoaded", render);
 })();
