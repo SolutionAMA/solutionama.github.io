@@ -9,7 +9,7 @@ copyright: "&copy; 2026 SolutionAMA. All rights reserved."
 extra:
   language: ko
 extra_css:
-  - stylesheets/solutionama.css?v=20261230-05
+  - stylesheets/solutionama.css?v=20261230-06
 extra_javascript:
   - javascripts/site-ui.js?v=20261230-03
 
