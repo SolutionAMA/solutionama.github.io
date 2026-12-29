@@ -79,14 +79,14 @@ for path in ordered_paths:
     ko_item = ko_by_path.get(path)
     source_item = en_item or ko_item
     if en_item:
-        en_nav.append({en_item["label"]: ({en_item["child"]: path} if en_item["child"] else path)})
+        en_nav.append({en_item["label"]: ([{en_item["child"]: path}] if en_item["child"] else path)})
     else:
         label = f'{source_item["label"]} (Korean)'
         url = page_url("ko", path, "ko")
         en_nav.append({label: url})
         manifest["languages"]["en"]["fallback"].append({"path": path, "label": label, "url": url})
     if ko_item:
-        ko_nav.append({ko_item["label"]: ({ko_item["child"]: path} if ko_item["child"] else path)})
+        ko_nav.append({ko_item["label"]: ([{ko_item["child"]: path}] if ko_item["child"] else path)})
     else:
         label = f'{source_item["label"]} (English)'
         url = page_url("en", path, "en")
