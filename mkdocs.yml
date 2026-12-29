@@ -5,7 +5,9 @@ site_author: SolutionAMA
 copyright: "&copy; 2026 SolutionAMA. All rights reserved."
 
 extra_css:
-  - stylesheets/solutionama.css?v=20261230-03
+  - stylesheets/solutionama.css?v=20261230-04
+extra_javascript:
+  - javascripts/language-switcher.js?v=20261230-02
 
 theme:
   name: material
@@ -42,6 +44,12 @@ nav:
       - Overview: projects/index.md
   - Resources:
       - Overview: resources/index.md
+  - Korean:
+      - 홈: ko/index.md
+      - 소개: ko/about/index.md
+      - 설계와 개발: ko/design/index.md
+      - 프로젝트: ko/projects/index.md
+      - 자료실: ko/resources/index.md
 
 markdown_extensions:
   - admonition
