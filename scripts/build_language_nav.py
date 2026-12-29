@@ -14,7 +14,7 @@ def load_config(path):
 
 
 def extract_nav(source):
-    match = re.search(r"(?ms)^nav:\\s*\\n(.*?)(?=^[A-Za-z_][A-Za-z0-9_-]*:|\\Z)", source)
+    match = re.search(r"(?ms)^nav:\s*\n(.*?)(?=^[A-Za-z_][A-Za-z0-9_-]*:|\Z)", source)
     if not match:
         raise SystemExit("Could not find nav block")
     value = yaml.safe_load("nav:\n" + match.group(1))
@@ -31,7 +31,7 @@ def entry_info(entry):
 
 def replace_nav(source, nav):
     block = "nav:\n" + yaml.safe_dump(nav, allow_unicode=True, sort_keys=False, default_flow_style=False)
-    return re.sub(r"(?ms)^nav:\\s*\\n.*?(?=^[A-Za-z_][A-Za-z0-9_-]*:|\\Z)", block, source, count=1)
+    return re.sub(r"(?ms)^nav:\s*\n.*?(?=^[A-Za-z_][A-Za-z0-9_-]*:|\Z)", block, source, count=1)
 
 
 en_source = load_config(ROOT / "mkdocs.yml")
