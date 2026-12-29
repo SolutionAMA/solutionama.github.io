@@ -4,6 +4,9 @@ site_description: A practical environment for discovering, designing, developing
 site_author: SolutionAMA
 copyright: "&copy; 2026 SolutionAMA. All rights reserved."
 
+extra_css:
+  - stylesheets/solutionama.css?v=20261230-01
+
 theme:
   name: material
   language: en
