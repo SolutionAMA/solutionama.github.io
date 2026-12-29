@@ -3,8 +3,6 @@ name: Deploy SolutionAMA documentation
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: "5 15 31 12 *"
   workflow_dispatch:
 
 permissions:
@@ -35,22 +33,29 @@ jobs:
       - name: Update copyright year
         run: |
           YEAR="$(TZ=Asia/Seoul date +%Y)"
-          sed -i -E "s/(&copy; )[0-9]{4}/\\1${YEAR}/" mkdocs.yml
+          sed -i -E "s/(&copy; )[0-9]{4}/\\1${YEAR}/" mkdocs.yml mkdocs.ko.yml
       - name: Build English site
-        run: python -m mkdocs build --clean --strict
+        run: python -m mkdocs build --config-file mkdocs.yml --clean --strict
       - name: Build Korean site
-        run: python -m mkdocs build --config-file mkdocs.ko.yml --clean --strict
-      - name: Verify generated homepage
+        run: python -m mkdocs build --config-file mkdocs.ko.yml --strict
+      - name: Add language selection homepage
+        run: cp site-root/index.html site/index.html
+      - name: Verify generated sites
         run: |
           test -f site/index.html
+          test -f site/en/index.html
           test -f site/ko/index.html
-          grep -q "Discover. Design. Develop. Share. Grow." site/index.html
-          grep -q "환영합니다" site/ko/index.html
-          ! grep -q "Local development" site/index.html
+          test -f site/en/about/index.html
+          test -f site/ko/about/index.html
+          grep -q "Select Your Language" site/index.html
+          grep -q "About SolutionAMA" site/en/about/index.html
+          grep -q "SolutionAMA 소개" site/ko/about/index.html
+          test ! -e site/en/ko/index.html
+          test ! -e site/ko/ko/index.html
+          ! grep -q "한국어" site/index.html
       - name: Preserve custom domain
         run: echo "solutionama.com" > site/CNAME
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: site/
 

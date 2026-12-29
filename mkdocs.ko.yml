@@ -1,14 +1,17 @@
 site_name: SolutionAMA
 site_url: https://solutionama.com/ko/
 site_dir: site/ko
+docs_dir: docs/ko
 site_description: A practical environment for discovering, designing, developing, and sharing solutions.
 site_author: SolutionAMA
 copyright: "&copy; 2026 SolutionAMA. All rights reserved."
 
+extra:
+  language: ko
 extra_css:
-  - stylesheets/solutionama.css?v=20261230-04
+  - stylesheets/solutionama.css?v=20261230-05
 extra_javascript:
-  - javascripts/language-switcher.js?v=20261230-03
+  - javascripts/site-ui.js?v=20261230-01
 
 theme:
   name: material
@@ -36,15 +39,15 @@ theme:
         name: Switch to light mode
 
 nav:
-  - 홈: ko/index.md
+  - 홈: index.md
   - 소개:
-      - 개요: ko/about/index.md
+      - 개요: about/index.md
   - 설계와 개발:
-      - 개요: ko/design/index.md
+      - 개요: design/index.md
   - 프로젝트:
-      - 개요: ko/projects/index.md
+      - 개요: projects/index.md
   - 자료실:
-      - 개요: ko/resources/index.md
+      - 개요: resources/index.md
 
 markdown_extensions:
   - admonition

@@ -1,13 +1,17 @@
 site_name: SolutionAMA
-site_url: https://solutionama.com/
+site_url: https://solutionama.com/en/
+site_dir: site/en
+docs_dir: docs/en
 site_description: A practical environment for discovering, designing, developing, and sharing solutions.
 site_author: SolutionAMA
 copyright: "&copy; 2026 SolutionAMA. All rights reserved."
 
+extra:
+  language: en
 extra_css:
-  - stylesheets/solutionama.css?v=20261230-04
+  - stylesheets/solutionama.css?v=20261230-05
 extra_javascript:
-  - javascripts/language-switcher.js?v=20261230-03
+  - javascripts/site-ui.js?v=20261230-01
 
 theme:
   name: material
