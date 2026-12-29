@@ -1,4 +1,4 @@
-/* SolutionAMA page width and navigation hierarchy */
+/* SolutionAMA layout */
 .md-grid {
   max-width: 96rem;
 }
@@ -13,20 +13,16 @@
   padding: 0 1.2rem 3rem;
 }
 
-/* Keep Home at the top level without repeating the site title in the sidebar. */
+/* Keep Home at the top level and remove the repeated site title in the sidebar. */
 .md-nav--primary > .md-nav__title {
   display: none;
 }
 
-/* Distinguish nested navigation levels with indentation and a subtle guide line. */
+/* Clear visual hierarchy for nested sidebar navigation. */
 .md-nav--primary .md-nav__item--nested > .md-nav {
   margin-left: .45rem;
   padding-left: .7rem;
   border-left: 1px solid var(--md-default-fg-color--lightest);
-}
-
-[data-md-color-scheme="slate"] .md-nav--primary .md-nav__item--nested > .md-nav {
-  border-left-color: var(--md-default-fg-color--lightest);
 }
 
 @media (max-width: 760px) {
@@ -39,17 +35,44 @@
   }
 }
 
-/* SolutionAMA footer: brand-aligned colors. */
+/* SolutionAMA brand palette: Graphite + Emerald. */
+:root {
+  --md-primary-fg-color: #30343b;
+  --md-primary-fg-color--light: #414750;
+  --md-primary-fg-color--dark: #24282e;
+  --md-accent-fg-color: #16a085;
+}
+
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #30343b;
+  --md-primary-fg-color--light: #414750;
+  --md-primary-fg-color--dark: #24282e;
+  --md-accent-fg-color: #16a085;
+  --md-typeset-a-color: #138a73;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #24282e;
+  --md-primary-fg-color--light: #30343b;
+  --md-primary-fg-color--dark: #171a1f;
+  --md-accent-fg-color: #35b99d;
+  --md-typeset-a-color: #55cbb0;
+}
+
+/* Main header and document navigation use Graphite. */
+.md-header,
+.md-tabs,
+.md-footer-nav {
+  background-color: #30343b;
+}
+
+/* Footer metadata is deliberately darker to separate it from navigation. */
 .md-footer-meta {
-  background-color: #202124;
+  background-color: #202428;
   color: #c7cbd1;
 }
 
 .md-footer-meta__inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem 2rem;
   padding-top: 1rem;
   padding-bottom: 1rem;
 }
@@ -60,20 +83,19 @@
 }
 
 .md-footer-meta a {
-  color: #80cbc4;
+  color: #35b99d;
 }
 
 .md-footer-meta a:hover,
 .md-footer-meta a:focus-visible {
-  color: #b2dfdb;
+  color: #7ad9c3;
   text-decoration: underline;
-  text-underline-offset: 0.15em;
+  text-underline-offset: .15em;
 }
 
-@media (max-width: 600px) {
-  .md-footer-meta__inner {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 0.35rem;
-  }
+/* Sidebar active states follow the Emerald accent. */
+.md-nav__link--active,
+.md-nav__link:focus,
+.md-nav__link:hover {
+  color: var(--md-accent-fg-color);
 }
