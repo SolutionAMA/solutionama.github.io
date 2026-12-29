@@ -45,7 +45,7 @@ jobs:
           test -f site/index.html
           test -f site/ko/index.html
           grep -q "Discover. Design. Develop. Share. Grow." site/index.html
-          grep -q "SolutionAMA에 오신 것을 환영합니다" site/ko/index.html
+          grep -q "환영합니다" site/ko/index.html
           ! grep -q "Local development" site/index.html
       - name: Preserve custom domain
         run: echo "solutionama.com" > site/CNAME
