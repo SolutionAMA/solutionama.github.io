@@ -26,7 +26,7 @@
     }
     document.documentElement.lang = language;
     const marker = new URLSearchParams(window.location.search).get("language-fallback");
-    if (marker !== "ko") return;
+    if (marker !== "en") return;
     const keyName = "solutionama-language-notice-dismissed";
     if (sessionStorage.getItem(keyName) === "1") return;
     if (document.querySelector(".solutionama-language-notice")) return;
