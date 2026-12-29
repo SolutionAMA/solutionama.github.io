@@ -36,12 +36,16 @@ jobs:
         run: |
           YEAR="$(TZ=Asia/Seoul date +%Y)"
           sed -i -E "s/(&copy; )[0-9]{4}/\\1${YEAR}/" mkdocs.yml
-      - name: Build MkDocs site
+      - name: Build English site
         run: python -m mkdocs build --clean --strict
+      - name: Build Korean site
+        run: python -m mkdocs build --config-file mkdocs.ko.yml --clean --strict
       - name: Verify generated homepage
         run: |
           test -f site/index.html
+          test -f site/ko/index.html
           grep -q "Discover. Design. Develop. Share. Grow." site/index.html
+          grep -q "SolutionAMA에 오신 것을 환영합니다" site/ko/index.html
           ! grep -q "Local development" site/index.html
       - name: Preserve custom domain
         run: echo "solutionama.com" > site/CNAME
