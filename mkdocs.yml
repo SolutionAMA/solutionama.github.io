@@ -42,9 +42,8 @@ nav:
   - Home: index.md
   - About:
       - Overview: about/index.md
-  # TEST: temporarily omitted to verify Korean fallback in the English navigation.
-  # - Design & Development:
-  #     - Overview: design/index.md
+  - Design & Development:
+      - Overview: design/index.md
   - Projects:
       - Overview: projects/index.md
   # TEST: temporarily omitted to verify Korean fallback in the English navigation.
