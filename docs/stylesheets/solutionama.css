@@ -99,3 +99,39 @@
 .md-nav__link:hover {
   color: var(--md-accent-fg-color);
 }
+
+/* Persistent bilingual language switcher. */
+.solutionama-language-switch {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  margin-left: auto;
+  padding-left: .8rem;
+  white-space: nowrap;
+  font-size: .68rem;
+  line-height: 1.4;
+}
+
+.solutionama-language-switch a {
+  color: rgba(255, 255, 255, .72);
+  text-decoration: none;
+  transition: color .15s ease;
+}
+
+.solutionama-language-switch a:hover,
+.solutionama-language-switch a:focus-visible,
+.solutionama-language-switch a[aria-current="page"] {
+  color: #35b99d;
+}
+
+.solutionama-language-switch span {
+  color: rgba(255, 255, 255, .38);
+}
+
+@media (max-width: 600px) {
+  .solutionama-language-switch {
+    gap: .3rem;
+    padding-left: .35rem;
+    font-size: .62rem;
+  }
+}
