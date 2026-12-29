@@ -4,7 +4,7 @@
 
 The word **design** is often associated with visual work: choosing colors, arranging elements, or making something look appealing. In many fields, however, design also means conceiving, planning, and defining how something is structured and how it works.
 
-That is why the word is also used in the sense of **설계**.
+In this broader sense, design is about shaping how something is conceived, organized, and built—not merely how it looks.
 
 In SolutionAMA, design includes both appearance and structure, but this section focuses especially on the thinking that makes development possible.
 
