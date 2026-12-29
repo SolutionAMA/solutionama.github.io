@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build symmetric bilingual MkDocs navigation from the two source nav blocks."""
+"""Generate symmetric bilingual navigation and a JSON availability manifest."""
 from pathlib import Path
 import json
 import re
@@ -9,24 +9,41 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://solutionama.com"
 
 
-def load_config(path):
-    return path.read_text(encoding="utf-8")
-
-
-def extract_nav(source):
+def read_config(path):
+    source = path.read_text(encoding="utf-8")
     match = re.search(r"(?ms)^nav:\s*\n(.*?)(?=^[A-Za-z_][A-Za-z0-9_-]*:|\Z)", source)
     if not match:
-        raise SystemExit("Could not find nav block")
-    value = yaml.safe_load("nav:\n" + match.group(1))
-    return value["nav"]
+        raise SystemExit(f"Missing nav block in {path}")
+    return source, yaml.safe_load("nav:\n" + match.group(1))["nav"]
 
 
-def entry_info(entry):
-    label, value = next(iter(entry.items()))
-    if isinstance(value, dict):
-        child_label, path = next(iter(value.items()))
-        return str(label), str(child_label), str(path)
-    return str(label), None, str(value)
+def flatten(nav):
+    result = []
+    for item in nav:
+        if not isinstance(item, dict) or len(item) != 1:
+            raise SystemExit(f"Unsupported nav item: {item!r}")
+        label, value = next(iter(item.items()))
+        if isinstance(value, str):
+            result.append({"label": str(label), "child": None, "path": value})
+        elif isinstance(value, dict) and len(value) == 1:
+            child, path = next(iter(value.items()))
+            if not isinstance(path, str):
+                raise SystemExit(f"Navigation path must be a string: {item!r}")
+            result.append({"label": str(label), "child": str(child), "path": path})
+        else:
+            raise SystemExit(f"Unsupported nested nav item: {item!r}")
+    return result
+
+
+def page_url(language, path, fallback_language=None):
+    if not isinstance(path, str):
+        raise SystemExit(f"Invalid page path: {path!r}")
+    relative = path[:-len("index.md")] if path.endswith("index.md") else path
+    relative = relative.strip("/")
+    url = f"{BASE}/{language}/" + (f"{relative}/" if relative else "")
+    if fallback_language:
+        url += f"?language-fallback={fallback_language}"
+    return url
 
 
 def replace_nav(source, nav):
@@ -34,48 +51,45 @@ def replace_nav(source, nav):
     return re.sub(r"(?ms)^nav:\s*\n.*?(?=^[A-Za-z_][A-Za-z0-9_-]*:|\Z)", block, source, count=1)
 
 
-en_source = load_config(ROOT / "mkdocs.yml")
-ko_source = load_config(ROOT / "mkdocs.ko.yml")
-en_nav, ko_nav = extract_nav(en_source), extract_nav(ko_source)
-en_items = {entry_info(item)[2]: item for item in en_nav}
-ko_items = {entry_info(item)[2]: item for item in ko_nav}
-all_paths = []
-for item in en_nav + ko_nav:
-    path = entry_info(item)[2]
-    if path not in all_paths:
-        all_paths.append(path)
+en_source, en_raw = read_config(ROOT / "mkdocs.yml")
+ko_source, ko_raw = read_config(ROOT / "mkdocs.ko.yml")
+en_items, ko_items = flatten(en_raw), flatten(ko_raw)
+en_by_path = {item["path"]: item for item in en_items}
+ko_by_path = {item["path"]: item for item in ko_items}
 
-en_output, ko_output = [], []
-fallback_en, fallback_ko = [], []
+ordered_paths = []
+for item in en_items + ko_items:
+    if item["path"] not in ordered_paths:
+        ordered_paths.append(item["path"])
+
+en_nav, ko_nav = [], []
 manifest = {"version": 1, "languages": {"en": {"fallback": []}, "ko": {"fallback": []}}}
 
-for path in all_paths:
-    en_item, ko_item = en_items.get(path), ko_items.get(path)
-    en_label, en_child, _ = entry_info(en_item) if en_item else entry_info(ko_item)
-    ko_label, ko_child, _ = entry_info(ko_item) if ko_item else entry_info(en_item)
+for path in ordered_paths:
+    en_item = en_by_path.get(path)
+    ko_item = ko_by_path.get(path)
+    source_item = en_item or ko_item
     if en_item:
-        en_output.append(en_item)
+        en_nav.append({en_item["label"]: ({en_item["child"]: path} if en_item["child"] else path)})
     else:
-        label = f"{en_label} (Korean)"
-        url = f"{BASE}/ko/{path.removesuffix('index.md').rstrip('/')}/?language-fallback=ko"
-        en_output.append({label: url})
-        fallback_en.append({"path": path, "label": label, "url": url})
+        label = f'{source_item["label"]} (Korean)'
+        url = page_url("ko", path, "ko")
+        en_nav.append({label: url})
+        manifest["languages"]["en"]["fallback"].append({"path": path, "label": label, "url": url})
     if ko_item:
-        ko_output.append(ko_item)
+        ko_nav.append({ko_item["label"]: ({ko_item["child"]: path} if ko_item["child"] else path)})
     else:
-        label = f"{ko_label} (English)"
-        url = f"{BASE}/en/{path.removesuffix('index.md').rstrip('/')}/?language-fallback=en"
-        ko_output.append({label: url})
-        fallback_ko.append({"path": path, "label": label, "url": url})
+        label = f'{source_item["label"]} (English)'
+        url = page_url("en", path, "en")
+        ko_nav.append({label: url})
+        manifest["languages"]["ko"]["fallback"].append({"path": path, "label": label, "url": url})
 
-manifest["languages"]["en"]["fallback"] = fallback_en
-manifest["languages"]["ko"]["fallback"] = fallback_ko
-for lang, entries in (("en", fallback_en), ("ko", fallback_ko)):
-    (ROOT / f"docs/{lang}/language-map.json").write_text(
+for language in ("en", "ko"):
+    (ROOT / f"docs/{language}/language-map.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
 
-(ROOT / "mkdocs.generated.yml").write_text(replace_nav(en_source, en_output), encoding="utf-8")
-(ROOT / "mkdocs.ko.generated.yml").write_text(replace_nav(ko_source, ko_output), encoding="utf-8")
-print(f"Generated symmetric navigation: English={len(en_output)}, Korean={len(ko_output)}")
-print(f"English fallback entries={len(fallback_en)}, Korean fallback entries={len(fallback_ko)}")
+(ROOT / "mkdocs.generated.yml").write_text(replace_nav(en_source, en_nav), encoding="utf-8")
+(ROOT / "mkdocs.ko.generated.yml").write_text(replace_nav(ko_source, ko_nav), encoding="utf-8")
+print("Generated bilingual navigation:")
+print(json.dumps({"en": en_nav, "ko": ko_nav}, ensure_ascii=False, indent=2))
