@@ -11,7 +11,7 @@ extra:
 extra_css:
   - stylesheets/solutionama.css?v=20261230-07
 extra_javascript:
-  - javascripts/site-ui.js?v=20261230-03
+  - javascripts/site-ui.js?v=20261230-04
 
 theme:
   name: material
