@@ -52,10 +52,15 @@
         buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.themeChoice === theme)));
   
       }
-      // The language-selection landing page always starts in Day mode.
-      // Its theme is intentionally independent of the documentation sites.
-      setTheme("light");
-      buttons.forEach(button => button.addEventListener("click", () => setTheme(button.dataset.themeChoice)));
+      // Share the selected theme with the English and Korean documentation sites.
+      const themeKey = "solutionama-theme";
+      const savedTheme = localStorage.getItem(themeKey);
+      setTheme(savedTheme === "dark" ? "dark" : "light");
+      buttons.forEach(button => button.addEventListener("click", () => {
+        const theme = button.dataset.themeChoice;
+        localStorage.setItem(themeKey, theme);
+        setTheme(theme);
+      }));
     })();
   </script>
 </body>
