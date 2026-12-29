@@ -1,0 +1,38 @@
+/* SolutionAMA footer: balanced horizontal layout and brand-aligned colors. */
+.md-footer-meta {
+  background-color: #202124;
+  color: #c7cbd1;
+}
+
+.md-footer-meta__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.md-footer-copyright,
+.md-footer-generator {
+  color: #c7cbd1;
+}
+
+.md-footer-meta a {
+  color: #80cbc4;
+}
+
+.md-footer-meta a:hover,
+.md-footer-meta a:focus-visible {
+  color: #b2dfdb;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+@media (max-width: 600px) {
+  .md-footer-meta__inner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+}
