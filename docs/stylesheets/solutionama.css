@@ -1,4 +1,45 @@
-/* SolutionAMA footer: balanced horizontal layout and brand-aligned colors. */
+/* SolutionAMA page width and navigation hierarchy */
+.md-grid {
+  max-width: 96rem;
+}
+
+.md-content {
+  max-width: none;
+  min-width: 0;
+}
+
+.md-content__inner {
+  max-width: none;
+  padding: 0 1.2rem 3rem;
+}
+
+/* Keep Home at the top level without repeating the site title in the sidebar. */
+.md-nav--primary > .md-nav__title {
+  display: none;
+}
+
+/* Distinguish nested navigation levels with indentation and a subtle guide line. */
+.md-nav--primary .md-nav__item--nested > .md-nav {
+  margin-left: .45rem;
+  padding-left: .7rem;
+  border-left: 1px solid var(--md-default-fg-color--lightest);
+}
+
+[data-md-color-scheme="slate"] .md-nav--primary .md-nav__item--nested > .md-nav {
+  border-left-color: var(--md-default-fg-color--lightest);
+}
+
+@media (max-width: 760px) {
+  .md-grid {
+    max-width: 100%;
+  }
+
+  .md-content__inner {
+    padding: 0 .2rem 2rem;
+  }
+}
+
+/* SolutionAMA footer: brand-aligned colors. */
 .md-footer-meta {
   background-color: #202124;
   color: #c7cbd1;
