@@ -50,11 +50,11 @@
         root.style.colorScheme = theme;
         document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#24282e" : "#ffffff";
         buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.themeChoice === theme)));
-        try { localStorage.setItem("solutionama-landing-theme", theme); } catch (_) {}
+  
       }
-      let saved = "light";
-      try { saved = localStorage.getItem("solutionama-landing-theme") || "light"; } catch (_) {}
-      setTheme(saved === "dark" ? "dark" : "light");
+      // The language-selection landing page always starts in Day mode.
+      // Its theme is intentionally independent of the documentation sites.
+      setTheme("light");
       buttons.forEach(button => button.addEventListener("click", () => setTheme(button.dataset.themeChoice)));
     })();
   </script>
