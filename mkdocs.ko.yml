@@ -40,9 +40,8 @@ theme:
 
 nav:
   - 홈: index.md
-  # TEST: temporarily omitted to verify English fallback in the Korean navigation.
-  # - 소개:
-  #     - 개요: about/index.md
+  - 소개:
+      - 개요: about/index.md
   - 설계와 개발:
       - 개요: design/index.md
   # TEST: temporarily omitted to verify English fallback in the Korean navigation.
