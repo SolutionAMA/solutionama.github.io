@@ -72,7 +72,7 @@ manifest["languages"]["en"]["fallback"] = fallback_en
 manifest["languages"]["ko"]["fallback"] = fallback_ko
 for lang, entries in (("en", fallback_en), ("ko", fallback_ko)):
     (ROOT / f"docs/{lang}/language-map.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
 
 (ROOT / "mkdocs.generated.yml").write_text(replace_nav(en_source, en_output), encoding="utf-8")
