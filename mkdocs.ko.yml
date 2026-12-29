@@ -1,0 +1,67 @@
+site_name: SolutionAMA
+site_url: https://solutionama.com/ko/
+site_dir: site/ko
+site_description: A practical environment for discovering, designing, developing, and sharing solutions.
+site_author: SolutionAMA
+copyright: "&copy; 2026 SolutionAMA. All rights reserved."
+
+extra_css:
+  - stylesheets/solutionama.css?v=20261230-04
+extra_javascript:
+  - javascripts/language-switcher.js?v=20261230-03
+
+theme:
+  name: material
+  language: ko
+  features:
+    - navigation.instant
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: blue grey
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      primary: blue grey
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+nav:
+  - 홈: ko/index.md
+  - 소개:
+      - 개요: ko/about/index.md
+  - 설계와 개발:
+      - 개요: ko/design/index.md
+  - 프로젝트:
+      - 개요: ko/projects/index.md
+  - 자료실:
+      - 개요: ko/resources/index.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      title: On this page
+      permalink: true
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
