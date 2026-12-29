@@ -25,13 +25,22 @@ def flatten(nav):
         label, value = next(iter(item.items()))
         if isinstance(value, str):
             result.append({"label": str(label), "child": None, "path": value})
-        elif isinstance(value, dict) and len(value) == 1:
+            continue
+        if isinstance(value, list) and len(value) == 1 and isinstance(value[0], dict):
+            value = value[0]
+        if isinstance(value, dict) and len(value) == 1:
             child, path = next(iter(value.items()))
+            if isinstance(path, list) and len(path) == 1 and isinstance(path[0], dict):
+                nested_label, nested_path = next(iter(path[0].items()))
+                if not isinstance(nested_path, str):
+                    raise SystemExit(f"Navigation path must be a string: {item!r}")
+                result.append({"label": str(label), "child": str(nested_label), "path": nested_path})
+                continue
             if not isinstance(path, str):
                 raise SystemExit(f"Navigation path must be a string: {item!r}")
             result.append({"label": str(label), "child": str(child), "path": path})
-        else:
-            raise SystemExit(f"Unsupported nested nav item: {item!r}")
+            continue
+        raise SystemExit(f"Unsupported nested nav item: {item!r}")
     return result
 
 
