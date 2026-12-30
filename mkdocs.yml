@@ -44,15 +44,7 @@ nav:
       - Overview: about/index.md
   - Design & Development:
       - Overview: design/index.md
-      - Content Studio:
-          - Overview: content-studio/index.md
-          - Project Overview: content-studio/01-project-overview.md
-          - Design Principles: content-studio/02-design-principles.md
-          - System Architecture: content-studio/03-system-architecture.md
-          - Content Structure: content-studio/04-content-structure.md
-          - Multi-site Presentation: content-studio/05-multi-site-presentation.md
-          - GitHub Integration: content-studio/06-github-integration.md
-          - Development Roadmap: content-studio/07-development-roadmap.md
+      - Content Studio: content-studio/index.md
   - Projects:
       - Overview: projects/index.md
   - Resources:
