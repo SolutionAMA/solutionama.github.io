@@ -24,24 +24,24 @@ repository paths and corresponding URLs.
 
 ## Goals
 
--   Treat Markdown documents as the primary content artifacts.
--   Provide document and folder browsing, editing, preview, and
+1.  Treat Markdown documents as the primary content artifacts.
+2.  Provide document and folder browsing, editing, preview, and
     management.
--   Use GitHub as the canonical store for committed document content and
+3.  Use GitHub as the canonical store for committed document content and
     history.
--   Minimize manual publishing through the existing automated deployment
+4.  Minimize manual publishing through the existing automated deployment
     workflow.
--   Separate reusable content from site-specific navigation, layout, and
+5.  Separate reusable content from site-specific navigation, layout, and
     styling.
--   Start with SolutionAMA and expand incrementally.
+6.  Start with SolutionAMA and expand incrementally.
 
 ## Initial Non-goals
 
--   Replacing GitHub Pages or MkDocs.
--   Building a general-purpose real-time social platform.
--   Implementing live comments, likes, or reactions as Markdown files.
--   Supporting all five repositories in the first release.
--   Duplicating document bodies in the application database.
+1.  Replacing GitHub Pages or MkDocs.
+2.  Building a general-purpose real-time social platform.
+3.  Implementing live comments, likes, or reactions as Markdown files.
+4.  Supporting all five repositories in the first release.
+5.  Duplicating document bodies in the application database.
 
 Features requiring transactional or user-specific state may use a
 separate service or database where justified.
