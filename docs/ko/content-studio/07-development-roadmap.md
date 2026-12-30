@@ -1,90 +1,103 @@
-# Development Roadmap
+# 개발 로드맵
 
-**Status:** Proposed sequence\
-**Initial target:** SolutionAMA
+**상태:** 제안된 진행 순서  
+**최초 적용 대상:** SolutionAMA
 
-## Phase 1 --- Foundations
+## 1단계 — 기반 정립
 
-**Objective:** Establish content conventions and project boundaries.
+**목표:** 콘텐츠 규칙과 프로젝트 범위를 확립합니다.
 
-Tasks: - Confirm foundational design principles. - Inspect the current
-SolutionAMA repository and MkDocs configuration. - Define document
-identity, metadata, path, and URL conventions. - Decide how shared
-content is sourced and distributed. - Define the supported Markdown and
-embedded HTML subset.
+작업:
+- 기본 설계 원칙을 확정합니다.
+- 현재 SolutionAMA 저장소와 MkDocs 설정을 점검합니다.
+- 문서 식별, 메타데이터, 경로 및 URL 규칙을 정의합니다.
+- 공유 콘텐츠의 원본과 배포 방식을 결정합니다.
+- 지원할 Markdown 및 임베디드 HTML 범위를 정의합니다.
 
-Exit criteria: - Foundational decisions are documented. - Open questions
-and assumptions are listed. - Implementation does not proceed on
-unresolved critical assumptions.
+완료 기준:
+- 기본 결정 사항이 문서화되어 있습니다.
+- 미해결 질문과 가정이 정리되어 있습니다.
+- 중요한 가정이 해결되지 않은 상태에서 구현을 진행하지 않습니다.
 
-## Phase 2 --- Repository Explorer
+## 2단계 — 저장소 탐색기
 
-**Objective:** Browse the SolutionAMA repository safely.
+**목표:** SolutionAMA 저장소를 안전하게 탐색합니다.
 
-Tasks: - Configure the initial repository connection. - Browse folders
-and files. - Read Markdown source. - Display file paths and relevant
-metadata. - Implement server-side authorization and path validation.
+작업:
+- 최초 저장소 연결을 설정합니다.
+- 폴더와 파일을 탐색합니다.
+- Markdown 원본을 읽습니다.
+- 파일 경로와 관련 메타데이터를 표시합니다.
+- 서버 측 권한 검사와 경로 검증을 구현합니다.
 
-Exit criteria: - The user can reliably browse and open existing Markdown
-documents. - No repository write operation is required yet.
+완료 기준:
+- 사용자가 기존 Markdown 문서를 안정적으로 탐색하고 열 수 있습니다.
+- 이 단계에서는 저장소 쓰기 작업이 필요하지 않습니다.
 
-## Phase 3 --- Markdown Editor and Preview
+## 3단계 — Markdown 편집기와 미리 보기
 
-**Objective:** Provide the core authoring experience.
+**목표:** 핵심 문서 작성 환경을 제공합니다.
 
-Tasks: - Implement the split editor and preview layout. - Preserve the
-original Markdown source. - Support approved embedded HTML. - Add
-preview sanitization with an explicit allowlist. - Test preview behavior
-against the actual MkDocs renderer.
+작업:
+- 편집기와 미리 보기 분할 레이아웃을 구현합니다.
+- 원본 Markdown을 보존합니다.
+- 승인된 임베디드 HTML을 지원합니다.
+- 명시적인 허용 목록에 따라 미리 보기 HTML을 정제합니다.
+- 실제 MkDocs 렌더러와 미리 보기 결과를 비교 테스트합니다.
 
-Exit criteria: - Markdown can be edited and previewed. - Preview
-rendering does not overwrite source. - Known renderer differences are
-documented.
+완료 기준:
+- Markdown을 편집하고 미리 볼 수 있습니다.
+- 미리 보기 렌더링이 원본을 덮어쓰지 않습니다.
+- 알려진 렌더러 차이가 문서화되어 있습니다.
 
-## Phase 4 --- GitHub Document Operations
+## 4단계 — GitHub 문서 작업
 
-**Objective:** Manage documents through GitHub.
+**목표:** GitHub를 통해 문서를 관리합니다.
 
-Tasks: - Create, update, delete, rename, and move documents. - Implement
-conflict detection. - Decide and implement single-file and/or batch
-commit behavior. - Show operation results and relevant commit
-information.
+작업:
+- 문서 생성, 수정, 삭제, 이름 변경 및 이동을 구현합니다.
+- 충돌 감지를 구현합니다.
+- 단일 파일 및 일괄 커밋 방식을 결정하고 구현합니다.
+- 작업 결과와 관련 커밋 정보를 표시합니다.
 
-Exit criteria: - Document operations work safely against the SolutionAMA
-repository. - Conflicts are not silently overwritten.
+완료 기준:
+- SolutionAMA 저장소에서 문서 작업이 안전하게 수행됩니다.
+- 충돌이 감지되었을 때 기존 내용을 조용히 덮어쓰지 않습니다.
 
-## Phase 5 --- SolutionAMA Validation
+## 5단계 — SolutionAMA 검증
 
-**Objective:** Validate the complete authoring workflow.
+**목표:** 전체 문서 작성 흐름을 검증합니다.
 
-Tasks: - Use the editor for real documentation changes. - Confirm GitHub
-Actions behavior. - Verify resulting URLs and hosted pages. - Review
-repository history and recovery behavior.
+작업:
+- 실제 문서 변경에 편집기를 사용합니다.
+- GitHub Actions 동작을 확인합니다.
+- 결과 URL과 게시된 페이지를 검증합니다.
+- 저장소 이력과 복구 동작을 검토합니다.
 
-Exit criteria: - The complete workflow is usable for SolutionAMA. -
-Normal changes do not require a separate manual publishing step.
+완료 기준:
+- SolutionAMA에서 전체 작업 흐름을 사용할 수 있습니다.
+- 일반적인 변경에 별도의 수동 게시 단계가 필요하지 않습니다.
 
-## Phase 6 --- Multi-site Expansion
+## 6단계 — 다중 사이트 확장
 
-**Objective:** Add the other sites incrementally.
+**목표:** 나머지 사이트를 순차적으로 추가합니다.
 
-Candidate sites are KJVAMA, OPSHUBAMA, WORKHUBAMA, and ENG4KOR. Order
-and timing remain to be decided.
+대상 후보는 KJVAMA, OPSHUBAMA, WORKHUBAMA, ENG4KOR입니다. 적용 순서와 일정은 아직 결정되지 않았습니다.
 
-Tasks: - Add site configuration and repository profiles. - Validate each
-site's Markdown extensions and URL rules. - Add site-specific
-preview/presentation profiles. - Test shared-content distribution and
-update behavior.
+작업:
+- 사이트 설정과 저장소 프로필을 추가합니다.
+- 각 사이트의 Markdown 확장 기능과 URL 규칙을 검증합니다.
+- 사이트별 미리 보기 및 표현 프로필을 추가합니다.
+- 공유 콘텐츠 배포와 업데이트 동작을 테스트합니다.
 
-Exit criteria: - Each added site can be managed without introducing
-site-specific assumptions into the core editor.
+완료 기준:
+- 핵심 편집기에 사이트별 가정이나 종속성을 추가하지 않고 각 사이트를 관리할 수 있습니다.
 
-## Cross-cutting Risks
+## 공통 위험 요소
 
--   Git repository growth, especially from binary assets and large
-    histories.
--   Differences between Markdig preview and MkDocs rendering.
--   Shared-content synchronization and versioning.
--   URL changes caused by file moves or renames.
--   Concurrent edits and GitHub API conflicts.
--   Security of embedded HTML and repository credentials.
+- 바이너리 자산과 대규모 이력으로 인한 Git 저장소 증가
+- Markdig 미리 보기와 MkDocs 렌더링 간 차이
+- 공유 콘텐츠 동기화 및 버전 관리
+- 파일 이동이나 이름 변경으로 인한 URL 변경
+- 동시 편집 및 GitHub API 충돌
+- 임베디드 HTML과 저장소 자격 증명 보안
