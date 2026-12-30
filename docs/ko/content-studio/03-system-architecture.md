@@ -72,20 +72,20 @@ Markdown 원본을 읽고 보존하며, 문서 메타데이터와 식별 정보 
 
 아래 기술은 최종 패키지 선정이 아닌 후보입니다.
 
-- ASP.NET Core 및 .NET 10
-- Bootstrap 5.3.7
-- 브라우저 Markdown 편집을 위한 CodeMirror 6
-- .NET 측 Markdown 미리 보기를 위한 Markdig
-- 미리 보기 출력 HTML 정제를 위한 HtmlSanitizer
-- 저장소 작업을 위한 GitHub REST API
+1. ASP.NET Core 및 .NET 10
+2. Bootstrap 5.3.7
+3. 브라우저 Markdown 편집을 위한 CodeMirror 6
+4. .NET 측 Markdown 미리 보기를 위한 Markdig
+5. 미리 보기 출력 HTML 정제를 위한 HtmlSanitizer
+6. 저장소 작업을 위한 GitHub REST API
 
 구현 전에 버전, 라이선스, 유지 관리 상태, API 동작 및 호환성을 확인해야 합니다.
 
 ## 9. 보안 경계
 
-- GitHub 자격 증명을 안전하게 저장하고 브라우저 코드에 토큰을 노출하지 않습니다.
-- 저장소 권한은 최소 권한 원칙을 적용합니다.
-- 서버에서 경로와 저장소 대상을 검증합니다.
-- 명시적인 정책에 따라 렌더링된 미리 보기 HTML을 정제합니다.
-- Markdown 원본은 콘텐츠로 취급하며 애플리케이션 코드로 실행하지 않습니다.
-- iframe, script, style, 이벤트 핸들러, URL 및 임베디드 미디어 정책을 명확히 검토합니다.
+1. GitHub 자격 증명을 안전하게 저장하고 브라우저 코드에 토큰을 노출하지 않습니다.
+2. 저장소 권한은 최소 권한 원칙을 적용합니다.
+3. 서버에서 경로와 저장소 대상을 검증합니다.
+4. 명시적인 정책에 따라 렌더링된 미리 보기 HTML을 정제합니다.
+5. Markdown 원본은 콘텐츠로 취급하며 애플리케이션 코드로 실행하지 않습니다.
+6. iframe, script, style, 이벤트 핸들러, URL 및 임베디드 미디어 정책을 명확히 검토합니다.
