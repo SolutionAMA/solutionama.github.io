@@ -41,6 +41,28 @@
         }
       }
     }
+
+    const footer = document.querySelector(".md-footer-meta__inner");
+    if (footer && !footer.querySelector(".solutionama-family-sites")) {
+      const nav = document.createElement("nav");
+      nav.className = "solutionama-family-sites";
+      nav.setAttribute("aria-label", "Family Sites");
+      const select = document.createElement("select");
+      select.setAttribute("aria-label", "Family Sites");
+      select.innerHTML =
+        '<option value="">Family Sites</option>' +
+        '<option value="https://kjvama.com/">KJVAMA</option>' +
+        '<option value="https://opshubama.com/">OPSHUBAMA</option>' +
+        '<option value="https://workhubama.com/">WORKHUBAMA</option>' +
+        '<option value="https://eng4kor.com/">ENG4KOR</option>';
+      select.addEventListener("change", function () {
+        if (!select.value) return;
+        window.open(select.value, "_blank", "noopener,noreferrer");
+        select.value = "";
+      });
+      nav.appendChild(select);
+      footer.appendChild(nav);
+    }
     document.documentElement.lang = language;
     const marker = new URLSearchParams(window.location.search).get("language-fallback");
     if (marker !== "ko") return;
