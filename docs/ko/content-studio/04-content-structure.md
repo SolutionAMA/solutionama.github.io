@@ -1,16 +1,14 @@
-# Content Structure
+# 콘텐츠 구조
 
-**Status:** Proposed; validate against the SolutionAMA repository
+**상태:** 제안 — SolutionAMA 저장소 구조와 대조해 검증 필요
 
-## 1. Document as the Primary Content Unit
+## 1. 기본 콘텐츠 단위로서의 문서
 
-A content item is normally stored as an individual Markdown file. Its
-repository path contributes to its public URL according to the target
-site's URL rules.
+콘텐츠 항목은 일반적으로 개별 Markdown 파일로 저장합니다. 저장소 경로는 대상 사이트의 URL 규칙에 따라 공개 URL과 연결됩니다.
 
-Illustrative structure:
+예시 구조:
 
-``` text
+```text
 docs/
 └── community/
     ├── index.md
@@ -26,33 +24,27 @@ docs/
         └── getting-started.md
 ```
 
-This is an example, not an approved change to the live repository.
+위 구조는 설명을 위한 예시이며, 실제 저장소에 적용하기로 승인된 변경 사항은 아닙니다.
 
-## 2. URL Mapping
+## 2. URL 매핑
 
-A possible MkDocs-style mapping is:
+MkDocs에서 사용할 수 있는 경로 매핑의 예시는 다음과 같습니다.
 
-  ----------------------------------------------------------------------------------------
-  Source file                                  Example URL
-  -------------------------------------------- -------------------------------------------
-  `community/announcements/welcome.md`         `/community/announcements/welcome/`
+| 원본 파일 | URL 예시 |
+| --- | --- |
+| community/announcements/welcome.md | /community/announcements/welcome/ |
+| community/questions/markdown-question.md | /community/questions/markdown-question/ |
+| community/guides/getting-started.md | /community/guides/getting-started/ |
 
-  `community/questions/markdown-question.md`   `/community/questions/markdown-question/`
+실제 URL 동작은 사이트의 MkDocs 설정에 따라 달라지므로 테스트가 필요합니다.
 
-  `community/guides/getting-started.md`        `/community/guides/getting-started/`
-  ----------------------------------------------------------------------------------------
+## 3. 메타데이터
 
-Actual URL behavior depends on the site's MkDocs configuration and must
-be tested.
+제목, 설명, 태그, 날짜 및 초안 상태를 위해 Front Matter 형식을 사용할 수 있습니다.
 
-## 3. Metadata
+검토용 예시:
 
-A front-matter format may be used for title, description, tags, date,
-and draft status.
-
-Example for discussion:
-
-``` yaml
+```yaml
 ---
 title: "Getting Started"
 description: "An introduction to the documentation site."
@@ -62,37 +54,24 @@ tags:
 ---
 ```
 
-The exact fields, date semantics, supported values, and draft handling
-remain pending.
+정확한 필드, 날짜의 의미, 지원 값 및 초안 처리 방식은 아직 결정되지 않았습니다.
 
-## 4. Categories and Collections
+## 4. 카테고리와 컬렉션
 
-Folders may represent categories or collections. An `index.md` may
-provide a landing page and link to child documents.
+폴더를 카테고리 또는 컬렉션으로 사용할 수 있습니다. index.md는 랜딩 페이지 역할을 하며 하위 문서로 연결할 수 있습니다.
 
-The application must not assume that every folder is a public category;
-folders may also be used for language separation or assets.
+모든 폴더가 공개 카테고리라고 가정해서는 안 됩니다. 언어 구분이나 자산 보관을 위해 사용하는 폴더도 있을 수 있습니다.
 
-## 5. Document Operations
+## 5. 문서 작업
 
-Subject to permission and conflict checks, the editor should support
-create, read, update, delete, rename, and move. A move or rename can
-change a public URL. The application should warn the user and provide a
-redirect-management workflow where supported.
+권한 및 충돌 검사를 전제로 편집기는 문서 생성, 조회, 수정, 삭제, 이름 변경 및 이동을 지원해야 합니다. 파일 이동이나 이름 변경은 공개 URL을 바꿀 수 있습니다. 애플리케이션은 사용자에게 이를 알리고 지원되는 경우 리디렉션 관리 절차를 제공해야 합니다.
 
-## 6. Content Types and Interaction
+## 6. 콘텐츠 유형과 상호작용
 
-Document-based content is suitable for announcements, guides, FAQs,
-reference pages, and static knowledge-base entries.
+문서 기반 콘텐츠는 공지, 가이드, FAQ, 참고 페이지 및 정적 지식 문서에 적합합니다.
 
-Live comments, likes, per-user submissions, moderation queues, and
-real-time discussions require transactional state. They should be
-handled by a separate service or database-backed component rather than
-simulated as ordinary Markdown files.
+실시간 댓글, 좋아요, 사용자별 제출, 검토 대기열 및 실시간 토론은 트랜잭션 상태가 필요합니다. 이런 기능을 일반 Markdown 파일로 흉내 내기보다는 별도 서비스 또는 데이터베이스 기반 구성 요소로 처리해야 합니다.
 
-## 7. Assets
+## 7. 자산
 
-Images, audio, video, and downloadable files need explicit storage
-rules. Large binary files can increase Git repository size and make
-history more expensive. Decide which assets belong in each site
-repository and which should use separate storage or hosting.
+이미지, 오디오, 비디오 및 다운로드 파일에는 명시적인 저장 규칙이 필요합니다. 큰 바이너리 파일은 Git 저장소의 크기를 늘리고 이력 관리 비용을 높일 수 있습니다. 각 사이트 저장소에 포함할 자산과 별도 저장소 또는 호스팅을 사용할 자산을 구분해야 합니다.
