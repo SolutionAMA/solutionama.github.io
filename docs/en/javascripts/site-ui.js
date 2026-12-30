@@ -35,8 +35,8 @@
           nav.className = "solutionama-document-language-switch";
           nav.setAttribute("aria-label", "Document language");
           nav.innerHTML =
-            '<a href="/en' + key + '" lang="en"${language === "en" ? ' aria-current="page"' : ""}>English</a>' +
-            '<a href="/ko' + key + '" lang="ko"${language === "ko" ? ' aria-current="page"' : ""}>Korean</a>';
+            '<a href="/en' + key + '" lang="en"' + (language === "en" ? ' aria-current="page"' : "") + '>English</a>' +
+            '<a href="/ko' + key + '" lang="ko"' + (language === "ko" ? ' aria-current="page"' : "") + '>Korean</a>';
           heading.insertAdjacentElement("afterend", nav);
         }
       }
