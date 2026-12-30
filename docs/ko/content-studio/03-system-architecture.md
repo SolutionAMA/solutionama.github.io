@@ -1,116 +1,91 @@
-# System Architecture
+# 시스템 아키텍처
 
-**Status:** Proposed architecture\
-**Initial target:** SolutionAMA
+**상태:** 제안 아키텍처  
+**최초 적용 대상:** SolutionAMA
 
-## 1. Architectural Overview
+## 1. 아키텍처 개요
 
-The application should be divided into four principal areas:
+애플리케이션은 다음 네 영역으로 나누는 것을 제안합니다.
 
-1.  Content Layer
-2.  Site Configuration Layer
-3.  Presentation Layer
-4.  Repository Layer
+1. 콘텐츠 계층(Content Layer)
+2. 사이트 설정 계층(Site Configuration Layer)
+3. 표현 계층(Presentation Layer)
+4. 저장소 계층(Repository Layer)
 
-ASP.NET Core provides the authoring and management experience. GitHub
-stores committed content and history. The existing site build pipeline
-converts repository content into the hosted documentation website.
+ASP.NET Core는 문서 작성 및 관리 환경을 제공합니다. GitHub는 커밋된 콘텐츠와 변경 이력을 저장합니다. 기존 사이트 빌드 파이프라인은 저장소의 콘텐츠를 호스팅할 문서 사이트로 변환합니다.
 
-## 2. Logical Flow
+## 2. 논리적 흐름
 
-``` text
-Author
+```text
+작성자
   |
   v
 ASP.NET Core Content Studio
   |
-  +--> Content Layer
-  |      Markdown source, metadata, document identity
+  +--> 콘텐츠 계층
+  |      Markdown 원본, 메타데이터, 문서 식별 정보
   |
-  +--> Site Configuration Layer
-  |      Site, language, repository, content path, URL rules
+  +--> 사이트 설정 계층
+  |      사이트, 언어, 저장소, 콘텐츠 경로, URL 규칙
   |
-  +--> Presentation Layer
-  |      Editor preview and site-specific rendering profiles
+  +--> 표현 계층
+  |      편집기 미리 보기 및 사이트별 렌더링 프로필
   |
-  +--> Repository Layer
-         GitHub file operations, commits, history, conflict checks
-  |
-  v
-GitHub Repository
+  +--> 저장소 계층
+         GitHub 파일 작업, 커밋, 이력, 충돌 검사
   |
   v
-Existing Build / Deployment Workflow
+GitHub 저장소
   |
   v
-Hosted Documentation Site
+기존 빌드 및 배포 워크플로
+  |
+  v
+호스팅된 문서 사이트
 ```
 
-## 3. Content Layer
+## 3. 콘텐츠 계층
 
-Responsibilities include reading and preserving Markdown source,
-managing document metadata, representing document identity and
-relationships, and supporting common content conventions without
-embedding site-specific presentation decisions.
+Markdown 원본을 읽고 보존하며, 문서 메타데이터와 식별 정보 및 문서 간 관계를 관리합니다. 사이트별 표현 방식을 콘텐츠 자체에 불필요하게 포함하지 않으면서 공통 콘텐츠 규칙을 지원합니다.
 
-## 4. Site Configuration Layer
+## 4. 사이트 설정 계층
 
-Responsibilities include defining configured sites, associating a site
-with a GitHub repository and branch, defining content roots and language
-roots, defining path-to-URL conventions, and identifying preview
-profiles.
+설정된 사이트를 정의하고, 각 사이트를 GitHub 저장소 및 브랜치와 연결합니다. 콘텐츠 루트와 언어별 루트, 경로와 URL 간 규칙, 미리 보기 프로필을 관리합니다. 최초 설정 대상 사이트는 SolutionAMA입니다.
 
-The first configured site is SolutionAMA.
+## 5. 표현 계층
 
-## 5. Presentation Layer
+편집기 미리 보기용 Markdown 렌더링, 사이트별 미리 보기 프로필 적용, 원본 콘텐츠와 레이아웃 및 스타일의 분리를 담당합니다.
 
-Responsibilities include rendering Markdown for editor preview, applying
-site-specific preview profiles, and keeping layout and styling separate
-from source content.
+미리 보기 렌더러가 MkDocs와 픽셀 단위까지 동일한 결과를 만든다고 가정해서는 안 됩니다. 파서 확장, HTML 처리, 메뉴, 테마 동작 및 CSS가 다를 수 있습니다. 지원할 Markdown 범위와 결과 일치 테스트를 정의해야 합니다.
 
-The preview renderer must not be assumed to produce pixel-identical
-output to MkDocs. Parser extensions, HTML handling, navigation, theme
-behavior, and CSS can differ. The supported Markdown subset and parity
-tests must be defined.
+## 6. 저장소 계층
 
-## 6. Repository Layer
+파일과 폴더 탐색, Markdown 원본 읽기, 파일 생성·수정·이동·이름 변경·삭제, 커밋 생성, 이력 조회, 외부 변경 감지 및 저장소 권한 처리를 담당합니다.
 
-Responsibilities include browsing files, reading Markdown source,
-creating/updating/moving/renaming/deleting files, creating commits,
-retrieving history, detecting external changes, and handling repository
-permissions.
+편집기가 GitHub API 세부 사항에 직접 종속되지 않도록 저장소 작업은 인터페이스 뒤에 격리해야 합니다.
 
-Repository operations should be isolated behind an interface so the
-editor is not coupled directly to GitHub API details.
+## 7. 애플리케이션 데이터베이스
 
-## 7. Application Database
+데이터베이스는 기준 문서 본문이 아닌 애플리케이션 상태를 저장합니다. 후보 데이터에는 사용자, 권한, 사이트 및 저장소 설정, 운영 감사 기록 등이 포함됩니다. 첫 출시에서 데이터베이스가 필요한지는 아직 설계 결정 사항입니다.
 
-The database is for application state, not canonical document bodies.
-Candidate data includes users, permissions, site/repository
-configuration, and operational audit records. Whether a database is
-needed in the first release remains a design decision.
+## 8. 후보 기술
 
-## 8. Candidate Technology
+아래 기술은 최종 패키지 선정이 아닌 후보입니다.
 
-These are candidates, not final package selections:
+- ASP.NET Core 및 .NET 10
+- Bootstrap 5.3.7
+- 브라우저 Markdown 편집을 위한 CodeMirror 6
+- .NET 측 Markdown 미리 보기를 위한 Markdig
+- 미리 보기 출력 HTML 정제를 위한 HtmlSanitizer
+- 저장소 작업을 위한 GitHub REST API
 
--   ASP.NET Core on .NET 10
--   Bootstrap 5.3.7
--   CodeMirror 6 for browser-based Markdown editing
--   Markdig for .NET-side Markdown preview
--   HtmlSanitizer for preview-output sanitization
--   GitHub REST API for repository operations
+구현 전에 버전, 라이선스, 유지 관리 상태, API 동작 및 호환성을 확인해야 합니다.
 
-Versions, licensing, maintenance, API behavior, and compatibility must
-be verified before implementation.
+## 9. 보안 경계
 
-## 9. Security Boundaries
-
--   Store GitHub credentials securely; never expose tokens to
-    browser-side code.
--   Apply least-privilege repository permissions.
--   Validate paths and repository targets on the server.
--   Sanitize rendered preview HTML according to an explicit policy.
--   Treat Markdown source as content, not executable application code.
--   Review iframe, script, style, event-handler, URL, and embedded-media
-    policies explicitly.
+- GitHub 자격 증명을 안전하게 저장하고 브라우저 코드에 토큰을 노출하지 않습니다.
+- 저장소 권한은 최소 권한 원칙을 적용합니다.
+- 서버에서 경로와 저장소 대상을 검증합니다.
+- 명시적인 정책에 따라 렌더링된 미리 보기 HTML을 정제합니다.
+- Markdown 원본은 콘텐츠로 취급하며 애플리케이션 코드로 실행하지 않습니다.
+- iframe, script, style, 이벤트 핸들러, URL 및 임베디드 미디어 정책을 명확히 검토합니다.
