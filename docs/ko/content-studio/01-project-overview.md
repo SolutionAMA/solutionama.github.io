@@ -1,64 +1,49 @@
-# Project Overview
+# 프로젝트 개요
 
-**Project:** SolutionAMA Content Studio\
-**Status:** Planning\
-**Initial target:** SolutionAMA documentation repository
+**프로젝트:** SolutionAMA Content Studio  
+**상태:** 기획 단계  
+**최초 적용 대상:** SolutionAMA 문서 저장소
 
-## Purpose
+## 목적
 
-Build an ASP.NET Core application for authoring, previewing, organizing,
-and managing Markdown documentation. GitHub stores committed source and
-history; the existing GitHub Pages and documentation build workflow
-remain responsible for hosting and deployment.
+Markdown 문서를 작성하고, 미리 보고, 구성하고, 관리할 수 있는 ASP.NET Core 애플리케이션을 개발합니다. GitHub는 커밋된 원본 문서와 변경 이력을 보관하며, 기존 GitHub Pages 및 문서 빌드 워크플로가 사이트 생성과 배포를 담당합니다.
 
-The first implementation targets SolutionAMA. The architecture should
-allow later support for KJVAMA, OPSHUBAMA, WORKHUBAMA, and ENG4KOR.
+첫 구현 대상은 SolutionAMA입니다. 아키텍처는 이후 KJVAMA, OPSHUBAMA, WORKHUBAMA, ENG4KOR도 지원할 수 있도록 설계합니다.
 
-## Motivation
+## 추진 배경
 
-Because the documentation sites are hosted from GitHub repositories, a
-separate traditional publishing operation is generally unnecessary.
-Content such as announcements, articles, FAQs, guides, and reference
-materials can be represented as individual Markdown documents with
-repository paths and corresponding URLs.
+문서 사이트가 GitHub 저장소를 기반으로 호스팅되므로 별도의 전통적인 게시 시스템을 반드시 구축할 필요는 없습니다. 공지, 글, FAQ, 가이드, 참고 자료 등을 각각의 Markdown 문서로 관리하면 저장소 경로와 공개 URL을 명확하게 연결할 수 있습니다.
 
-## Goals
+## 목표
 
--   Treat Markdown documents as the primary content artifacts.
--   Provide document and folder browsing, editing, preview, and
-    management.
--   Use GitHub as the canonical store for committed document content and
-    history.
--   Minimize manual publishing through the existing automated deployment
-    workflow.
--   Separate reusable content from site-specific navigation, layout, and
-    styling.
--   Start with SolutionAMA and expand incrementally.
+- Markdown 문서를 기본 콘텐츠 단위로 사용합니다.
+- 문서와 폴더 탐색, 편집, 미리 보기 및 관리 기능을 제공합니다.
+- 커밋된 문서 원본과 변경 이력의 기준 저장소로 GitHub를 사용합니다.
+- 기존 자동 배포 워크플로를 활용해 수동 게시 절차를 최소화합니다.
+- 재사용 가능한 콘텐츠와 사이트별 메뉴, 레이아웃, 스타일을 분리합니다.
+- SolutionAMA부터 시작해 단계적으로 확장합니다.
 
-## Initial Non-goals
+## 초기 범위에서 제외하는 항목
 
--   Replacing GitHub Pages or MkDocs.
--   Building a general-purpose real-time social platform.
--   Implementing live comments, likes, or reactions as Markdown files.
--   Supporting all five repositories in the first release.
--   Duplicating document bodies in the application database.
+- GitHub Pages 또는 MkDocs 대체
+- 범용 실시간 소셜 플랫폼 구축
+- Markdown 파일을 이용한 실시간 댓글, 좋아요, 반응 기능 구현
+- 첫 출시부터 5개 저장소 모두 지원
+- 문서 본문을 애플리케이션 데이터베이스에 중복 저장
 
-Features requiring transactional or user-specific state may use a
-separate service or database where justified.
+트랜잭션이나 사용자별 상태 관리가 필요한 기능은 필요성이 확인될 때 별도 서비스 또는 데이터베이스를 사용할 수 있습니다.
 
-## Intended Workflow
+## 목표 작업 흐름
 
-1.  Connect to the SolutionAMA repository.
-2.  Browse the documentation structure.
-3.  Create or open a Markdown document.
-4.  Edit Markdown, including approved embedded HTML.
-5.  Preview the rendered result.
-6.  Save the document to GitHub.
-7.  Let the repository's existing automation build and deploy the site.
-8.  Review the hosted result when necessary.
+1. SolutionAMA 저장소에 연결합니다.
+2. 문서 구조를 탐색합니다.
+3. Markdown 문서를 새로 만들거나 기존 문서를 엽니다.
+4. 승인된 임베디드 HTML을 포함해 Markdown을 편집합니다.
+5. 렌더링 결과를 미리 봅니다.
+6. 문서를 GitHub에 저장합니다.
+7. 저장소의 기존 자동화가 사이트를 빌드하고 배포합니다.
+8. 필요한 경우 실제 서비스에 반영된 결과를 확인합니다.
 
-## Success Criteria
+## 성공 기준
 
-A user can safely browse, create, edit, preview, and save SolutionAMA
-Markdown documents through the application, with changes committed to
-GitHub and the existing deployment workflow functioning as expected.
+사용자가 애플리케이션에서 SolutionAMA Markdown 문서를 안전하게 탐색하고, 작성·편집·미리 보기·저장할 수 있어야 합니다. 변경 사항은 GitHub에 커밋되고 기존 배포 워크플로가 정상적으로 작동해야 합니다.
