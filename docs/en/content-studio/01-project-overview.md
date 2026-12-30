@@ -1,7 +1,7 @@
 # Project Overview
 
-**Project:** SolutionAMA Content Studio\
-**Status:** Planning\
+**Project:** SolutionAMA Content Studio  
+**Status:** Planning  
 **Initial target:** SolutionAMA documentation repository
 
 ## Purpose
