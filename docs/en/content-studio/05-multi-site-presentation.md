@@ -47,11 +47,13 @@ A central content source is referenced or imported by each site during
 its build.
 
 Advantages:
+
 1. One canonical source.
 2. Corrections can flow to multiple sites.
 3. Less duplicated source content.
 
 Considerations:
+
 1. Build pipelines need a reliable dependency or synchronization mechanism.
 2. Version pinning and rollback must be defined.
 3. A source update may affect several sites.
@@ -63,10 +65,12 @@ repositories. Each repository contains its own copy and applies its own
 presentation.
 
 Advantages:
+
 1. Each site can build independently.
 2. Site-specific edits can be made locally.
 
 Considerations:
+
 1. Copies can drift.
 2. Synchronization and conflict resolution are required.
 3. Canonical ownership rules must be explicit.
