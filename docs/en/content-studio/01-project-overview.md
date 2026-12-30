@@ -52,9 +52,9 @@ GitHub stores committed source and history. The existing build and deployment wo
 
 The documentation site supports the content practice; it is not the whole of SolutionAMA and should not become an end in itself.
 
-## Supporting Tools and Content Studio
+## Supporting Tools and Content Operations
 
-Content Studio is a potential supporting tool initiative within the broader SolutionAMA project. Its purpose is to reduce friction in creating, reviewing, organizing, and maintaining documentation.
+Content Operations is the broader operating area within SolutionAMA. Supporting tools may reduce friction in creating, reviewing, organizing, and maintaining documentation, but they remain secondary to the content workflow.
 
 Possible capabilities include repository browsing, Markdown editing, preview, document operations, version-conflict detection, and multi-site support. These capabilities are proposals, not prerequisites for beginning the content workflow.
 
