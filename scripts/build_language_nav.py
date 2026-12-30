@@ -73,6 +73,7 @@ for item in en_items + ko_items:
         ordered_paths.append(item["path"])
 
 en_nav, ko_nav = [], []
+manifest = {"version": 1, "languages": {"en": {"fallback": []}, "ko": {"fallback": []}}}
 
 
 def add_nav_entry(nav, label, child, path):
