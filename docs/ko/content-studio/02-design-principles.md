@@ -1,90 +1,52 @@
-# Design Principles
+# 설계 원칙
 
-**Status:** Foundational baseline\
-**Scope:** SolutionAMA Content Studio and future multi-site support
+**상태:** 기본 설계 기준  
+**범위:** SolutionAMA Content Studio 및 향후 다중 사이트 지원
 
-These principles capture the direction agreed during planning. They
-guide architecture but do not imply that every technical detail or
-package has been selected.
+이 원칙은 기획 과정에서 정리한 기본 방향입니다. 아키텍처를 이끌기 위한 기준이며, 모든 기술 세부 사항이나 패키지가 최종 선정되었다는 뜻은 아닙니다.
 
-## 1. Document-first Architecture --- Confirmed
+## 1. 문서 중심 아키텍처 — 확정
 
-Content is primarily represented as independent Markdown documents
-rather than rows containing complete article bodies in a central
-application database.
+콘텐츠는 중앙 애플리케이션 데이터베이스에 본문을 저장한 레코드가 아니라 독립적인 Markdown 문서를 기본 단위로 표현합니다. 공지, 글, 가이드, FAQ, 참고 문서, 정적 지식 문서 등이 이에 해당합니다. 각 문서는 명확한 저장소 경로와 대응하는 사이트 URL을 가져야 합니다.
 
-Examples include announcements, articles, guides, FAQs, reference
-documents, and static knowledge-base entries. A document should normally
-have a clear repository path and corresponding site URL.
+## 2. GitHub를 원본 기준으로 사용 — 확정
 
-## 2. GitHub as the Source of Truth --- Confirmed
+대상 GitHub 저장소에 커밋된 Markdown 파일을 콘텐츠의 기준 원본으로 삼습니다. 애플리케이션은 임시 편집 상태와 운영 메타데이터를 보관할 수 있지만, 데이터베이스에 문서 본문의 별도 기준 사본을 유지하지 않습니다.
 
-Committed Markdown source files in the relevant GitHub repository are
-the canonical content. The application may keep temporary editing state
-and operational metadata, but it should not maintain a second
-authoritative copy of document bodies in its database.
+GitHub 커밋 이력은 저장된 콘텐츠의 버전 이력을 제공합니다. 애플리케이션은 관련 이력을 확인할 수 있어야 하며, 기존 변경 사항을 덮어쓰기 전에 충돌을 감지해야 합니다.
 
-GitHub commit history provides version history for committed content.
-The application should expose relevant history and detect conflicts
-before overwriting changes.
+## 3. 최소한의 게시 절차 — 확정
 
-## 3. Minimal Publishing Workflow --- Confirmed
+일반적인 작업 흐름에서 별도의 게시 절차를 최소화합니다. 문서를 GitHub에 저장하는 것이 기본 콘텐츠 작업이며, 저장소의 기존 자동화가 사이트 빌드와 배포를 담당합니다.
 
-The normal workflow should minimize separate publishing operations.
-Saving a document to GitHub is the primary content operation; the
-repository's existing automation builds and deploys the site.
+일괄 커밋이나 통제된 릴리스 절차를 위해 별도의 게시 작업을 고려할 수 있지만, 모든 문서마다 별도 게시 작업이 필요한 것은 아닙니다.
 
-A separate publishing action may be considered for batch commits or
-controlled release workflows, but it is not required for every document.
+## 4. 콘텐츠와 표현의 분리 — 확정
 
-## 4. Content and Presentation Separation --- Confirmed
+재사용 가능한 콘텐츠의 의미와 본문은 사이트별 시각적 표현과 분리해야 합니다. 공유 콘텐츠가 특정 사이트의 CSS 클래스, 메뉴 구조 또는 레이아웃 규칙에 불필요하게 종속되어서는 안 됩니다.
 
-The meaning and body of reusable content should be separated from
-site-specific visual presentation. Shared content should not depend
-unnecessarily on CSS classes, navigation structures, or layout
-conventions belonging to one site.
+각 사이트는 자체 템플릿, 스타일, 메뉴 및 구성 요소를 사용해 같은 콘텐츠를 표현할 수 있습니다.
 
-Each site may render the same content using its own templates, styles,
-navigation, and components.
+## 5. 다중 사이트 재사용 — 방향 확정
 
-## 5. Multi-site Reusability --- Confirmed Direction
+아키텍처는 장기적으로 SolutionAMA, KJVAMA, OPSHUBAMA, WORKHUBAMA, ENG4KOR를 지원할 수 있어야 합니다. 첫 구현 대상은 SolutionAMA이며, 나머지 사이트를 동시에 구현할 필요는 없습니다.
 
-The architecture should support SolutionAMA, KJVAMA, OPSHUBAMA,
-WORKHUBAMA, and ENG4KOR over time. SolutionAMA is the first
-implementation target. The other sites do not need to be implemented
-simultaneously.
+## 6. 데이터베이스 사용 최소화 — 확정
 
-## 6. Database Restraint --- Confirmed
+데이터베이스는 사용자 계정, 권한, 저장소 설정, 운영 설정, 감사 기록 등 구조화된 트랜잭션 저장이 필요한 애플리케이션 영역에 사용합니다. Markdown 문서 본문의 기준 저장소로 데이터베이스를 사용하지 않습니다.
 
-The database should be reserved for application concerns that benefit
-from structured, transactional storage, such as user accounts,
-authorization, repository configuration, operational settings, and audit
-records.
+## 7. 원본 콘텐츠 보존 — 확정
 
-The database should not become the canonical store for Markdown document
-bodies.
+편집기와 미리 보기 처리 과정에서 Markdown 원본을 렌더링 결과나 정제된 HTML로 조용히 바꾸어서는 안 됩니다. 저장 대상은 원본 Markdown이며, HTML 정제는 미리 보기 출력에만 적용합니다.
 
-## 7. Preserve Source Content --- Confirmed
+## 8. 결정 상태의 명시 — 확정
 
-The editor and preview pipeline must not silently rewrite Markdown
-source into rendered or sanitized HTML. The original Markdown remains
-the saved artifact. Sanitization applies to preview output, not as an
-automatic replacement for source.
+문서에서는 확정된 결정과 제안, 미해결 질문을 구분해야 합니다. 제안 문서에 특정 라이브러리, 패키지, API 또는 구현 방식이 등장한다고 해서 그것이 자동으로 선정된 것은 아닙니다.
 
-## 8. Explicit Decision Status --- Confirmed
+## 9. 품질과 안전 — 제안
 
-Documents must distinguish confirmed decisions from proposals and open
-questions. A library, package, API, or implementation pattern is not
-selected merely because it appears in a proposal.
-
-## 9. Quality and Safety --- Proposed
-
--   Detect stale edits and GitHub version conflicts before overwriting
-    content.
--   Validate repository paths and prevent path traversal.
--   Treat embedded HTML as untrusted at the preview boundary and define
-    an explicit allowlist.
--   Avoid committing generated output, temporary files, or unnecessary
-    binary assets.
--   Keep site-specific behavior in configuration or presentation
-    adapters.
+- 저장 전에 오래된 편집 내용과 GitHub 버전 충돌을 감지합니다.
+- 저장소 경로를 검증하고 경로 탐색 공격을 방지합니다.
+- 임베디드 HTML은 미리 보기 경계에서 신뢰할 수 없는 입력으로 취급하고 명시적인 허용 목록을 정의합니다.
+- 생성된 출력물, 임시 파일 또는 불필요한 바이너리 파일의 커밋을 피합니다.
+- 사이트별 동작은 설정 또는 표현 어댑터에 둡니다.
