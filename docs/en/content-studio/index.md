@@ -13,18 +13,18 @@ implemented.
 
 ## Documents
 
--   [Project Overview](/en/content-studio/01-project-overview/)
--   [Design Principles](/en/content-studio/02-design-principles/)
--   [System Architecture](/en/content-studio/03-system-architecture/)
--   [Content Structure](/en/content-studio/04-content-structure/)
--   [Multi-site Presentation](/en/content-studio/05-multi-site-presentation/)
--   [GitHub Integration](/en/content-studio/06-github-integration/)
--   [Development Roadmap](/en/content-studio/07-development-roadmap/)
+1.  [Project Overview](/en/content-studio/01-project-overview/)
+2.  [Design Principles](/en/content-studio/02-design-principles/)
+3.  [System Architecture](/en/content-studio/03-system-architecture/)
+4.  [Content Structure](/en/content-studio/04-content-structure/)
+5.  [Multi-site Presentation](/en/content-studio/05-multi-site-presentation/)
+6.  [GitHub Integration](/en/content-studio/06-github-integration/)
+7.  [Development Roadmap](/en/content-studio/07-development-roadmap/)
 
 ## Decision Status
 
--   **Confirmed** --- agreed direction or constraint.
--   **Proposed** --- recommended design requiring validation or
+1.  **Confirmed** --- agreed direction or constraint.
+2.  **Proposed** --- recommended design requiring validation or
     approval.
--   **Pending** --- an open question.
--   **Deprecated** --- a superseded decision.
+3.  **Pending** --- an open question.
+4.  **Deprecated** --- a superseded decision.
