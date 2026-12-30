@@ -11,7 +11,7 @@ extra:
 extra_css:
   - stylesheets/solutionama.css?v=20261230-07
 extra_javascript:
-  - javascripts/site-ui.js?v=20261230-06
+  - javascripts/site-ui.js?v=20261231-01
 
 theme:
   name: material
@@ -46,6 +46,7 @@ nav:
       - 개요: design/index.md
   - Content Studio:
       - 개요: content-studio/index.md
+      - 플랫폼 비전 및 운영 원칙: content-studio/00-platform-vision-and-operating-principles.md
       - 프로젝트 개요: content-studio/01-project-overview.md
       - 설계 원칙: content-studio/02-design-principles.md
       - 시스템 아키텍처: content-studio/03-system-architecture.md
