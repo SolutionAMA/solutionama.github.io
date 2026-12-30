@@ -81,23 +81,23 @@ needed in the first release remains a design decision.
 
 These are candidates, not final package selections:
 
--   ASP.NET Core on .NET 10
--   Bootstrap 5.3.7
--   CodeMirror 6 for browser-based Markdown editing
--   Markdig for .NET-side Markdown preview
--   HtmlSanitizer for preview-output sanitization
--   GitHub REST API for repository operations
+1.  ASP.NET Core on .NET 10
+2.  Bootstrap 5.3.7
+3.  CodeMirror 6 for browser-based Markdown editing
+4.  Markdig for .NET-side Markdown preview
+5.  HtmlSanitizer for preview-output sanitization
+6.  GitHub REST API for repository operations
 
 Versions, licensing, maintenance, API behavior, and compatibility must
 be verified before implementation.
 
 ## 9. Security Boundaries
 
--   Store GitHub credentials securely; never expose tokens to
-    browser-side code.
--   Apply least-privilege repository permissions.
--   Validate paths and repository targets on the server.
--   Sanitize rendered preview HTML according to an explicit policy.
--   Treat Markdown source as content, not executable application code.
--   Review iframe, script, style, event-handler, URL, and embedded-media
+1.  Store GitHub credentials securely; never expose tokens to
+       browser-side code.
+2.  Apply least-privilege repository permissions.
+3.  Validate paths and repository targets on the server.
+4.  Sanitize rendered preview HTML according to an explicit policy.
+5.  Treat Markdown source as content, not executable application code.
+6.  Review iframe, script, style, event-handler, URL, and embedded-media
     policies explicitly.
