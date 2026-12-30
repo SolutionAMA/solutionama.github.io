@@ -3,7 +3,7 @@
 **Status:** Proposed sequence\
 **Initial target:** SolutionAMA
 
-## Phase 1 --- Foundations
+## Phase 1 — Foundations
 
 **Objective:** Establish content conventions and project boundaries.
 
@@ -17,7 +17,7 @@ Exit criteria: - Foundational decisions are documented. - Open questions
 and assumptions are listed. - Implementation does not proceed on
 unresolved critical assumptions.
 
-## Phase 2 --- Repository Explorer
+## Phase 2 — Repository Explorer
 
 **Objective:** Browse the SolutionAMA repository safely.
 
@@ -28,7 +28,7 @@ metadata. - Implement server-side authorization and path validation.
 Exit criteria: - The user can reliably browse and open existing Markdown
 documents. - No repository write operation is required yet.
 
-## Phase 3 --- Markdown Editor and Preview
+## Phase 3 — Markdown Editor and Preview
 
 **Objective:** Provide the core authoring experience.
 
@@ -41,7 +41,7 @@ Exit criteria: - Markdown can be edited and previewed. - Preview
 rendering does not overwrite source. - Known renderer differences are
 documented.
 
-## Phase 4 --- GitHub Document Operations
+## Phase 4 — GitHub Document Operations
 
 **Objective:** Manage documents through GitHub.
 
@@ -53,7 +53,7 @@ information.
 Exit criteria: - Document operations work safely against the SolutionAMA
 repository. - Conflicts are not silently overwritten.
 
-## Phase 5 --- SolutionAMA Validation
+## Phase 5 — SolutionAMA Validation
 
 **Objective:** Validate the complete authoring workflow.
 
@@ -64,7 +64,7 @@ repository history and recovery behavior.
 Exit criteria: - The complete workflow is usable for SolutionAMA. -
 Normal changes do not require a separate manual publishing step.
 
-## Phase 6 --- Multi-site Expansion
+## Phase 6 — Multi-site Expansion
 
 **Objective:** Add the other sites incrementally.
 
