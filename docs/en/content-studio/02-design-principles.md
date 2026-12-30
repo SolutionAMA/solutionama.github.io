@@ -1,6 +1,6 @@
 # Design Principles
 
-**Status:** Foundational baseline\
+**Status:** Foundational baseline  
 **Scope:** SolutionAMA Content Studio and future multi-site support
 
 These principles capture the direction agreed during planning. They
