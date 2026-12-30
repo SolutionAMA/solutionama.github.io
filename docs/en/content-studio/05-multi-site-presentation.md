@@ -1,100 +1,92 @@
 # Multi-site Content and Presentation
 
-**Status:** Confirmed direction; implementation model proposed
+**Status:** Direction established; cross-site sharing model remains open
 
 ## 1. Objective
 
-A single reusable content source should be capable of appearing on
-different sites with distinct visual identities and presentation
-structures.
+SolutionAMA and the other related websites have different purposes, audiences, content requirements, and presentation identities. Their structures should support those differences rather than forcing every site into one common design.
 
-The goal is not to make five sites look alike. It is to reuse content
-where appropriate while allowing each site to preserve its own purpose,
-navigation, layout, and visual language.
+The objective is to reuse methods, suitable tools, and content where there is a real benefit, while preserving each site's independent purpose and editorial ownership.
 
-## 2. Target Sites
+Multi-site support is a long-term possibility, not an initial implementation requirement.
 
-  Site          Intended presentation emphasis
-  ------------- --------------------------------------------------
-  KJVAMA        Bible study and readable study material
-  OPSHUBAMA     Operations, procedures, and technical guidance
-  WORKHUBAMA    Projects, workflows, and work execution
-  ENG4KOR       Language learning and educational material
-  SolutionAMA   Solutions, technology, and project documentation
+## 2. Site Roles
 
-These are broad positioning descriptions, not final theme
-specifications.
+The current broad positioning is:
 
-## 3. Separation of Responsibilities
+| Site | Primary focus |
+| --- | --- |
+| SolutionAMA | Creator workflows, solutions, technology, and project documentation |
+| KJVAMA | King James Bible study and related learning resources |
+| OPSHUBAMA | Operations, procedures, and technical guidance |
+| WORKHUBAMA | Projects, workflows, and work execution |
+| ENG4KOR | English learning and educational material |
 
--   **Content:** Meaning and body of the document.
--   **Site configuration:** Repository, language, content path, URL
-    rules, and capabilities.
--   **Presentation:** Theme, templates, components, layout, typography,
-    and styling.
--   **Repository:** Stored files and version history.
+These descriptions provide context. They are not final content taxonomies or technical specifications for every site.
 
-A site should not need to change the meaning of shared content merely to
-apply its own design.
+## 3. Distinguish Language Support from Cross-site Reuse
 
-## 4. Shared Source Versus Site Copies
+A bilingual site and a shared-content system solve different problems.
 
-Two distribution models are possible.
+For SolutionAMA, English and Korean are language versions of the same site's content where bilingual publication is intended. The site uses `/en/` and `/ko/` URL prefixes. Browser language may select the initial language on the first visit to the root URL; after that, the URL and the user's explicit language choice determine navigation.
+
+This language arrangement does not imply that content should be shared automatically between SolutionAMA and the other websites. Cross-site reuse requires a separate editorial and technical decision.
+
+## 4. Separation of Responsibilities
+
+Where reuse is appropriate, distinguish:
+
+- **Source content:** The meaning, facts, and core material.
+- **Language adaptation:** Translation and editorial adaptation for the intended language and audience.
+- **Site configuration:** Repository, language, content path, URL rules, and supported capabilities.
+- **Presentation:** Theme, templates, components, layout, typography, and styling.
+- **Distribution:** The site or channel through which the content is published.
+- **Ownership:** The site or project responsible for approving and maintaining the content.
+
+A site's visual identity should not require changing the underlying meaning of shared material. However, language and audience adaptation may require substantive editorial work.
+
+## 5. Cross-site Reuse Models
+
+No cross-site distribution model is selected at this stage.
+
+If a real reuse requirement emerges, possible approaches include:
 
 ### Model A — Shared canonical source
 
-A central content source is referenced or imported by each site during
-its build.
+A centrally maintained source is imported or referenced by selected sites during their build.
 
-Advantages:
+Potential benefits include a single maintained source and coordinated corrections. It also introduces build dependencies, versioning, rollback, and cross-site change-impact concerns.
 
-1. One canonical source.
-2. Corrections can flow to multiple sites.
-3. Less duplicated source content.
+### Model B — Site-owned copies synchronized from a source
 
-Considerations:
+A source is adapted and synchronized into selected site repositories. Each site maintains its own published copy and presentation.
 
-1. Build pipelines need a reliable dependency or synchronization mechanism.
-2. Version pinning and rollback must be defined.
-3. A source update may affect several sites.
+This can preserve independent builds and site-specific editing, but requires clear ownership, synchronization, and conflict-resolution rules.
 
-### Model B — Per-site repository copies
+### Model C — Independent content with shared practices
 
-A common source is authored once and synchronized into selected site
-repositories. Each repository contains its own copy and applies its own
-presentation.
+Each site maintains its own content while reusing agreed conventions, templates, tools, or selected references. This may be the simplest approach when the content itself is not genuinely shared.
 
-Advantages:
+**Pending decision:** Do not implement shared-content infrastructure until concrete cross-site reuse cases, ownership, and update responsibilities have been identified.
 
-1. Each site can build independently.
-2. Site-specific edits can be made locally.
+## 6. Content Portability
 
-Considerations:
+When content is intended for reuse, prefer semantic Markdown and a documented set of supported extensions. Avoid unnecessary dependencies on one site's CSS classes, navigation structure, or theme components.
 
-1. Copies can drift.
-2. Synchronization and conflict resolution are required.
-3. Canonical ownership rules must be explicit.
+Test content against each target site's actual MkDocs configuration. Similar Markdown syntax does not guarantee identical rendering across different configurations.
 
-**Pending decision:** Select the distribution model after examining the
-five repositories and their build workflows. Shared content does not
-mean every site must publish every document.
+## 7. Presentation and Preview
 
-## 5. Content Portability
+Each site should retain control over its own navigation, theme, layout, typography, and components.
 
-Reusable content should prefer semantic Markdown structures and a
-documented set of extensions. Avoid unnecessary site-specific CSS
-classes and HTML structures in shared source.
+If a custom authoring tool is later justified, preview should use a profile that reflects the selected site's actual renderer and configuration as closely as practical. Differences between preview and published output should be documented and tested.
 
-A common syntax must be tested against each target site's actual
-MkDocs/Python-Markdown configuration. Markdig preview behavior alone
-does not guarantee compatibility with published sites.
+## 8. Expansion Criteria
 
-## 6. Preview Strategy
+Add multi-site capabilities only when:
 
-The editor should preview content in the context of a selected site
-profile.
-
-Validate headings and anchors, lists, tables, links, images, code
-blocks, admonitions, embedded HTML, custom Markdown extensions, and
-theme-specific components. Identify preview features that differ from
-the actual site renderer.
+1. A specific cross-site workflow or reuse case has been identified.
+2. The content owner and approval responsibility are clear.
+3. Language adaptation and site-specific editorial needs are understood.
+4. The expected benefit exceeds synchronization and maintenance costs.
+5. The approach does not weaken the independence or clarity of the participating sites.
