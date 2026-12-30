@@ -86,3 +86,28 @@ body { overflow-x: clip; }
   .solutionama-language-switch { gap: .3rem; font-size: .62rem; }
   .solutionama-language-notice { padding: .55rem .8rem; }
 }
+
+/* Document-level language links, separate from the global header switch. */
+.solutionama-document-language-switch {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  margin: .35rem 0 1.25rem;
+  font-size: .72rem;
+}
+.solutionama-document-language-switch a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.8rem;
+  padding: .12rem .65rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: .2rem;
+  color: var(--md-default-fg-color--light);
+  text-decoration: none;
+}
+.solutionama-document-language-switch a:hover,
+.solutionama-document-language-switch a:focus-visible,
+.solutionama-document-language-switch a[aria-current="page"] {
+  border-color: var(--md-accent-fg-color);
+  color: var(--md-accent-fg-color);
+}
