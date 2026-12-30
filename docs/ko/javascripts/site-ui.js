@@ -24,6 +24,23 @@
       nav.innerHTML = '<a href="' + page.en + '" lang="en">English</a><span aria-hidden="true">|</span><a href="' + page.ko + '" lang="ko" aria-current="page">Korean</a>';
       header.appendChild(nav);
     }
+    const pairedKeys = new Set(["/","/about/","/design/","/projects/","/resources/","/content-studio/","/content-studio/01-project-overview/","/content-studio/02-design-principles/","/content-studio/03-system-architecture/","/content-studio/04-content-structure/","/content-studio/05-multi-site-presentation/","/content-studio/06-github-integration/","/content-studio/07-development-roadmap/"]);
+    const content = document.querySelector(".md-content__inner");
+    if (content && !content.querySelector(".solutionama-document-language-switch")) {
+      const key = currentKey(window.location.pathname);
+      if (pairedKeys.has(key)) {
+        const heading = content.querySelector("h1");
+        if (heading) {
+          const nav = document.createElement("nav");
+          nav.className = "solutionama-document-language-switch";
+          nav.setAttribute("aria-label", "Document language");
+          nav.innerHTML =
+            '<a href="/en' + key + '" lang="en"${language === "en" ? ' aria-current="page"' : ""}>English</a>' +
+            '<a href="/ko' + key + '" lang="ko"${language === "ko" ? ' aria-current="page"' : ""}>Korean</a>';
+          heading.insertAdjacentElement("afterend", nav);
+        }
+      }
+    }
     document.documentElement.lang = language;
     const marker = new URLSearchParams(window.location.search).get("language-fallback");
     if (marker !== "en") return;
