@@ -46,6 +46,7 @@ nav:
       - Overview: design/index.md
   - Content Studio:
       - Overview: content-studio/index.md
+      - Platform Vision & Operating Principles: content-studio/00-platform-vision-and-operating-principles.md
       - Project Overview: content-studio/01-project-overview.md
       - Design Principles: content-studio/02-design-principles.md
       - System Architecture: content-studio/03-system-architecture.md
