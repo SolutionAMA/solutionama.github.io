@@ -1,6 +1,6 @@
 # System Architecture
 
-**Status:** Proposed architecture\
+**Status:** Proposed architecture  
 **Initial target:** SolutionAMA
 
 ## 1. Architectural Overview
