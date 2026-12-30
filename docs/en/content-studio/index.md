@@ -13,13 +13,13 @@ implemented.
 
 ## Documents
 
--   [Project Overview](01-project-overview.md)
--   [Design Principles](02-design-principles.md)
--   [System Architecture](03-system-architecture.md)
--   [Content Structure](04-content-structure.md)
--   [Multi-site Presentation](05-multi-site-presentation.md)
--   [GitHub Integration](06-github-integration.md)
--   [Development Roadmap](07-development-roadmap.md)
+-   [Project Overview](/en/content-studio/01-project-overview/)
+-   [Design Principles](/en/content-studio/02-design-principles/)
+-   [System Architecture](/en/content-studio/03-system-architecture/)
+-   [Content Structure](/en/content-studio/04-content-structure/)
+-   [Multi-site Presentation](/en/content-studio/05-multi-site-presentation/)
+-   [GitHub Integration](/en/content-studio/06-github-integration/)
+-   [Development Roadmap](/en/content-studio/07-development-roadmap/)
 
 ## Decision Status
 
