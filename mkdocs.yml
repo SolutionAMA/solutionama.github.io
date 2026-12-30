@@ -44,7 +44,7 @@ nav:
       - Overview: about/index.md
   - Design & Development:
       - Overview: design/index.md
-      - Content Studio: content-studio/index.md
+  - Content Studio: content-studio/index.md
   - Projects:
       - Overview: projects/index.md
   - Resources:
