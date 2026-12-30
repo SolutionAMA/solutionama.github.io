@@ -18,6 +18,7 @@ def read_config(path):
 
 
 def flatten(nav):
+    """Flatten one-level MkDocs navigation groups into parent/child/path records."""
     result = []
     for item in nav:
         if not isinstance(item, dict) or len(item) != 1:
@@ -26,23 +27,23 @@ def flatten(nav):
         if isinstance(value, str):
             result.append({"label": str(label), "child": None, "path": value})
             continue
-        if isinstance(value, list) and len(value) == 1 and isinstance(value[0], dict):
-            value = value[0]
-        if isinstance(value, dict) and len(value) == 1:
-            child, path = next(iter(value.items()))
-            if isinstance(path, list) and len(path) == 1 and isinstance(path[0], dict):
-                nested_label, nested_path = next(iter(path[0].items()))
-                if not isinstance(nested_path, str):
+        if isinstance(value, dict):
+            for child, path in value.items():
+                if not isinstance(path, str):
                     raise SystemExit(f"Navigation path must be a string: {item!r}")
-                result.append({"label": str(label), "child": str(nested_label), "path": nested_path})
-                continue
-            if not isinstance(path, str):
-                raise SystemExit(f"Navigation path must be a string: {item!r}")
-            result.append({"label": str(label), "child": str(child), "path": path})
+                result.append({"label": str(label), "child": str(child), "path": path})
             continue
-        raise SystemExit(f"Unsupported nested nav item: {item!r}")
+        if isinstance(value, list):
+            for entry in value:
+                if not isinstance(entry, dict) or len(entry) != 1:
+                    raise SystemExit(f"Unsupported nav child: {entry!r}")
+                child, path = next(iter(entry.items()))
+                if not isinstance(path, str):
+                    raise SystemExit(f"Navigation path must be a string: {entry!r}")
+                result.append({"label": str(label), "child": str(child), "path": path})
+            continue
+        raise SystemExit(f"Unsupported nav item: {item!r}")
     return result
-
 
 def page_url(language, path, fallback_language=None):
     if not isinstance(path, str):
@@ -72,27 +73,47 @@ for item in en_items + ko_items:
         ordered_paths.append(item["path"])
 
 en_nav, ko_nav = [], []
-manifest = {"version": 1, "languages": {"en": {"fallback": []}, "ko": {"fallback": []}}}
+
+
+def add_nav_entry(nav, label, child, path):
+    """Append a page under its parent, creating the parent group only once."""
+    for entry in nav:
+        if label in entry:
+            value = entry[label]
+            if child is None:
+                if isinstance(value, str):
+                    raise SystemExit(f"Duplicate navigation parent: {label}")
+                value.append({label_for_child(path): path})
+            else:
+                if isinstance(value, str):
+                    raise SystemExit(f"Cannot add child below leaf navigation item: {label}")
+                value.append({child: path})
+            return
+    nav.append({label: path if child is None else [{child: path}]})
+
+
+def label_for_child(path):
+    return Path(path).stem
+
 
 for path in ordered_paths:
     en_item = en_by_path.get(path)
     ko_item = ko_by_path.get(path)
     source_item = en_item or ko_item
     if en_item:
-        en_nav.append({en_item["label"]: ([{en_item["child"]: path}] if en_item["child"] else path)})
+        add_nav_entry(en_nav, en_item["label"], en_item["child"], path)
     else:
         label = f'{source_item["label"]} (Korean)'
         url = page_url("ko", path, "ko")
-        en_nav.append({label: url})
+        add_nav_entry(en_nav, source_item["label"], label, url)
         manifest["languages"]["en"]["fallback"].append({"path": path, "label": label, "url": url})
     if ko_item:
-        ko_nav.append({ko_item["label"]: ([{ko_item["child"]: path}] if ko_item["child"] else path)})
+        add_nav_entry(ko_nav, ko_item["label"], ko_item["child"], path)
     else:
         label = f'{source_item["label"]} (English)'
         url = page_url("en", path, "en")
-        ko_nav.append({label: url})
+        add_nav_entry(ko_nav, source_item["label"], label, url)
         manifest["languages"]["ko"]["fallback"].append({"path": path, "label": label, "url": url})
-
 for language in ("en", "ko"):
     (ROOT / f"docs/{language}/language-map.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
