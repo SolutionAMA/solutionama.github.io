@@ -18,32 +18,19 @@ converts repository content into the hosted documentation website.
 
 ## 2. Logical Flow
 
-``` text
-Author
-  |
-  v
-ASP.NET Core Content Studio
-  |
-  +--> Content Layer
-  |      Markdown source, metadata, document identity
-  |
-  +--> Site Configuration Layer
-  |      Site, language, repository, content path, URL rules
-  |
-  +--> Presentation Layer
-  |      Editor preview and site-specific rendering profiles
-  |
-  +--> Repository Layer
-         GitHub file operations, commits, history, conflict checks
-  |
-  v
-GitHub Repository
-  |
-  v
-Existing Build / Deployment Workflow
-  |
-  v
-Hosted Documentation Site
+```mermaid
+flowchart TD
+    A[Author] --> B[ASP.NET Core Content Studio]
+    B --> C[Content Layer<br/>Markdown source, metadata, document identity]
+    B --> D[Site Configuration Layer<br/>Site, language, repository, paths, URL rules]
+    B --> E[Presentation Layer<br/>Editor preview and site-specific profiles]
+    B --> F[Repository Layer<br/>GitHub files, commits, history, conflict checks]
+    C --> G[GitHub Repository]
+    D --> G
+    E --> G
+    F --> G
+    G --> H[Existing Build and Deployment Workflow]
+    H --> I[Hosted Documentation Site]
 ```
 
 ## 3. Content Layer
