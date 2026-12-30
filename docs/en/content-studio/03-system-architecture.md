@@ -7,7 +7,7 @@
 
 SolutionAMA is a content-centered project, not an application defined by a predetermined technical architecture. The operating workflow comes first. This document records architectural boundaries and principles for tools that may be introduced after practical needs have been established.
 
-The current content workspace is the MkDocs documentation site. GitHub stores committed Markdown source and history, and the existing build and deployment workflow publishes the site. These components form the current documentation backbone; they do not imply that a separate Content Studio application must be built.
+The current content workspace is the MkDocs documentation site. GitHub stores committed Markdown source and history, and the existing build and deployment workflow publishes the site. These components form the current documentation backbone; they do not imply that a separate Content Operations application must be built.
 
 ## 2. Current Operating Architecture
 
