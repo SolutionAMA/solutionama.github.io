@@ -41,29 +41,35 @@ apply its own design.
 
 Two distribution models are possible.
 
-### Model A --- Shared canonical source
+### Model A — Shared canonical source
 
 A central content source is referenced or imported by each site during
 its build.
 
-Advantages: - One canonical source. - Corrections can flow to multiple
-sites. - Less duplicated source content.
+Advantages:
+1. One canonical source.
+2. Corrections can flow to multiple sites.
+3. Less duplicated source content.
 
-Considerations: - Build pipelines need a reliable dependency or
-synchronization mechanism. - Version pinning and rollback must be
-defined. - A source update may affect several sites.
+Considerations:
+1. Build pipelines need a reliable dependency or synchronization mechanism.
+2. Version pinning and rollback must be defined.
+3. A source update may affect several sites.
 
-### Model B --- Per-site repository copies
+### Model B — Per-site repository copies
 
 A common source is authored once and synchronized into selected site
 repositories. Each repository contains its own copy and applies its own
 presentation.
 
-Advantages: - Each site can build independently. - Site-specific edits
-can be made locally.
+Advantages:
+1. Each site can build independently.
+2. Site-specific edits can be made locally.
 
-Considerations: - Copies can drift. - Synchronization and conflict
-resolution are required. - Canonical ownership rules must be explicit.
+Considerations:
+1. Copies can drift.
+2. Synchronization and conflict resolution are required.
+3. Canonical ownership rules must be explicit.
 
 **Pending decision:** Select the distribution model after examining the
 five repositories and their build workflows. Shared content does not
