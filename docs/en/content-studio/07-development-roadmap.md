@@ -92,8 +92,7 @@ Exit criteria:
 
 **Objective:** Add the other sites incrementally.
 
-Candidate sites are KJVAMA, OPSHUBAMA, WORKHUBAMA, and ENG4KOR. Order
-and timing remain to be decided.
+Candidate sites are KJVAMA, OPSHUBAMA, WORKHUBAMA, and ENG4KOR. Order and timing remain to be decided.
 
 Tasks:
 
