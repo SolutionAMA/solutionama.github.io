@@ -1,81 +1,68 @@
-# GitHub Integration
+# GitHub 연동
 
-**Status:** Proposed
+**상태:** 제안
 
-## 1. Role of GitHub
+## 1. GitHub의 역할
 
-GitHub is the canonical store for committed document source and its
-history. The application uses GitHub to browse and manage files rather
-than maintaining a separate authoritative document database.
+GitHub는 커밋된 문서 원본과 변경 이력을 보관하는 기준 저장소입니다. 애플리케이션은 별도의 기준 문서 데이터베이스를 유지하는 대신 GitHub를 통해 파일을 탐색하고 관리합니다.
 
-## 2. Initial Repository
+## 2. 최초 대상 저장소
 
-The first integration target is:
+첫 번째 연동 대상은 다음과 같습니다.
 
-`SolutionAMA/SolutionAMA.github.io`
+SolutionAMA/SolutionAMA.github.io
 
-The initial implementation should support one configured repository.
-Multi-repository support can be enabled after the first workflow is
-stable.
+초기 구현에서는 하나의 저장소 설정을 지원합니다. 첫 작업 흐름이 안정화된 뒤 다중 저장소 지원을 추가할 수 있습니다.
 
-## 3. Required Operations
+## 3. 필요한 작업
 
--   List directories and files.
--   Read file content and current version information.
--   Create a Markdown file.
--   Update an existing Markdown file.
--   Delete a file.
--   Rename or move a file through a controlled repository operation.
--   Retrieve commit and file history.
--   Detect stale edits and conflicts.
+- 디렉터리와 파일 목록 조회
+- 파일 내용 및 현재 버전 정보 읽기
+- Markdown 파일 생성
+- 기존 Markdown 파일 수정
+- 파일 삭제
+- 통제된 저장소 작업을 통한 파일 이름 변경 및 이동
+- 커밋 및 파일 이력 조회
+- 오래된 편집 내용과 충돌 감지
 
-## 4. Save and Commit Model
+## 4. 저장 및 커밋 모델
 
-The default user-facing operation is Save. The application writes the
-document change to GitHub, and the repository's existing automation
-handles the subsequent build and deployment.
+사용자에게 제공하는 기본 작업은 **저장(Save)** 입니다. 애플리케이션은 문서 변경 사항을 GitHub에 기록하고, 이후 빌드와 배포는 저장소의 기존 자동화가 처리합니다.
 
-The commit strategy is pending:
+커밋 전략은 아직 결정되지 않았습니다.
 
--   Commit each saved file immediately; or
--   Stage multiple edits and create one batch commit.
+- 파일을 저장할 때마다 즉시 커밋
+- 여러 편집 내용을 모아 하나의 일괄 커밋 생성
 
-The preferred direction is to support batch changes while keeping the
-interaction simple. Immediate single-file save may also be useful. The
-final choice should account for API behavior, conflict handling, user
-expectations, and deployment frequency.
+단순한 사용자 경험을 유지하면서 일괄 변경을 지원하는 방향을 우선 검토합니다. 단일 파일 즉시 저장도 유용할 수 있습니다. 최종 선택은 API 동작, 충돌 처리, 사용자 기대 및 배포 빈도를 고려해야 합니다.
 
-## 5. Conflict Handling
+## 5. 충돌 처리
 
-Before updating a file, compare the version originally opened with the
-latest repository version.
+파일을 수정하기 전에 편집을 시작했을 때의 버전과 저장소의 최신 버전을 비교합니다.
 
-If the remote file changed after editing began: - Do not silently
-overwrite it. - Show that the remote version has changed. - Offer a
-comparison or reload workflow. - Require explicit resolution before
-saving.
+편집을 시작한 뒤 원격 파일이 변경되었다면 다음 원칙을 적용합니다.
 
-## 6. Authentication and Permissions
+- 원격 파일을 조용히 덮어쓰지 않습니다.
+- 원격 버전이 변경되었다는 사실을 표시합니다.
+- 비교 또는 다시 불러오기 절차를 제공합니다.
+- 저장 전에 명시적인 해결 과정을 거치도록 합니다.
 
--   Keep tokens and credentials on the server.
--   Do not send repository tokens to browser JavaScript.
--   Use least-privilege access.
--   Keep repository and branch selection explicit.
--   Audit sensitive repository operations where appropriate.
+## 6. 인증 및 권한
 
-The authentication mechanism and permission model remain pending.
+- 토큰과 자격 증명은 서버에 보관합니다.
+- 저장소 토큰을 브라우저 JavaScript에 전달하지 않습니다.
+- 최소 권한 원칙을 적용합니다.
+- 저장소와 브랜치 선택을 명시적으로 관리합니다.
+- 필요한 경우 중요한 저장소 작업을 감사 기록으로 남깁니다.
 
-## 7. Deployment
+인증 방식과 권한 모델은 아직 결정되지 않았습니다.
 
-The application does not replace hosting or the build system. A
-successful GitHub update may trigger the repository's existing GitHub
-Actions workflow.
+## 7. 배포
 
-The editor should show the save result. Displaying build/deployment
-status may be added after the basic repository workflow is stable.
+애플리케이션은 호스팅이나 빌드 시스템을 대체하지 않습니다. GitHub 업데이트가 성공하면 저장소의 기존 GitHub Actions 워크플로가 실행될 수 있습니다.
 
-## 8. Repository Hygiene
+편집기는 저장 결과를 표시해야 합니다. 빌드 및 배포 상태 표시는 기본 저장소 작업이 안정화된 후 추가할 수 있습니다.
 
-Avoid committing temporary editor files, generated site output,
-unnecessary binaries, or secrets. Large assets should follow a separate
-storage policy.
+## 8. 저장소 관리 원칙
+
+임시 편집 파일, 생성된 사이트 출력물, 불필요한 바이너리 파일 또는 비밀 정보를 커밋하지 않습니다. 대용량 자산은 별도의 저장 정책을 따라야 합니다.
