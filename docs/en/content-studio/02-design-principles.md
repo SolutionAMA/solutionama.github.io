@@ -73,18 +73,19 @@ automatic replacement for source.
 
 ## 8. Explicit Decision Status — Confirmed
 
-Documents must distinguish confirmed decisions from proposals and open
-questions. A library, package, API, or implementation pattern is not
-selected merely because it appears in a proposal.
+1. Documents must distinguish confirmed decisions from proposals and
+   open questions.
+2. A library, package, API, or implementation pattern is not selected
+   merely because it appears in a proposal.
 
 ## 9. Quality and Safety — Proposed
 
--   Detect stale edits and GitHub version conflicts before overwriting
-    content.
--   Validate repository paths and prevent path traversal.
--   Treat embedded HTML as untrusted at the preview boundary and define
-    an explicit allowlist.
--   Avoid committing generated output, temporary files, or unnecessary
-    binary assets.
--   Keep site-specific behavior in configuration or presentation
-    adapters.
+1. Detect stale edits and GitHub version conflicts before overwriting
+   content.
+2. Validate repository paths and prevent path traversal.
+3. Treat embedded HTML as untrusted at the preview boundary and define
+   an explicit allowlist.
+4. Avoid committing generated output, temporary files, or unnecessary
+   binary assets.
+5. Keep site-specific behavior in configuration or presentation
+   adapters.
