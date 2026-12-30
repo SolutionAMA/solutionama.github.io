@@ -1,30 +1,24 @@
 # SolutionAMA Content Studio
 
-## Project Documentation
+## 프로젝트 문서
 
-SolutionAMA Content Studio is a document-first authoring and management
-application. Its first target is the SolutionAMA documentation site,
-with an architecture that can later support KJVAMA, OPSHUBAMA,
-WORKHUBAMA, and ENG4KOR.
+SolutionAMA Content Studio는 Markdown 문서를 작성하고 미리 보고 관리하기 위한 문서 중심 저작·관리 애플리케이션입니다. 첫 번째 적용 대상은 SolutionAMA 문서 사이트이며, 이후 KJVAMA, OPSHUBAMA, WORKHUBAMA, ENG4KOR로 확장할 수 있는 구조를 목표로 합니다.
 
-This is a planning baseline. It describes agreed direction and
-proposals; it does not claim that the system has already been
-implemented.
+이 문서들은 현재 기획 기준을 정리한 것입니다. 합의된 방향과 검토가 필요한 제안을 구분하며, 아직 구현되지 않은 기능을 이미 완성된 것처럼 설명하지 않습니다.
 
-## Documents
+## 세부 문서
 
--   [Project Overview](01-project-overview.md)
--   [Design Principles](02-design-principles.md)
--   [System Architecture](03-system-architecture.md)
--   [Content Structure](04-content-structure.md)
--   [Multi-site Presentation](05-multi-site-presentation.md)
--   [GitHub Integration](06-github-integration.md)
--   [Development Roadmap](07-development-roadmap.md)
+- [프로젝트 개요](01-project-overview.md)
+- [설계 원칙](02-design-principles.md)
+- [시스템 아키텍처](03-system-architecture.md)
+- [콘텐츠 구조](04-content-structure.md)
+- [다중 사이트 콘텐츠와 표현](05-multi-site-presentation.md)
+- [GitHub 연동](06-github-integration.md)
+- [개발 로드맵](07-development-roadmap.md)
 
-## Decision Status
+## 결정 상태
 
--   **Confirmed** --- agreed direction or constraint.
--   **Proposed** --- recommended design requiring validation or
-    approval.
--   **Pending** --- an open question.
--   **Deprecated** --- a superseded decision.
+- **확정(Confirmed)** — 합의된 방향 또는 제약 사항
+- **제안(Proposed)** — 검증이나 승인이 필요한 권장 설계
+- **보류(Pending)** — 아직 결론을 내리지 않은 사항
+- **폐기(Deprecated)** — 이후 결정으로 대체된 사항
