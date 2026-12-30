@@ -24,7 +24,7 @@
       nav.innerHTML = '<a href="' + page.en + '" lang="en" aria-current="page">English</a><span aria-hidden="true">|</span><a href="' + page.ko + '" lang="ko">Korean</a>';
       header.appendChild(nav);
     }
-    const pairedKeys = new Set(["/","/about/","/design/","/projects/","/resources/","/content-studio/","/content-studio/00-platform-vision-and-operating-principles/","/content-studio/01-project-overview/","/content-studio/02-design-principles/","/content-studio/03-system-architecture/","/content-studio/04-content-structure/","/content-studio/05-multi-site-presentation/","/content-studio/06-github-integration/","/content-studio/07-development-roadmap/"]);
+    const pairedKeys = new Set(["/","/about/","/design/","/projects/","/resources/","/content-operations/","/content-operations/00-platform-vision-and-operating-principles/","/content-operations/01-project-overview/","/content-operations/02-design-principles/","/content-operations/03-system-architecture/","/content-operations/04-content-structure/","/content-operations/05-multi-site-presentation/","/content-operations/06-github-integration/","/content-operations/07-development-roadmap/"]);
     const content = document.querySelector(".md-content__inner");
     if (content && !content.querySelector(".solutionama-document-language-switch")) {
       const key = currentKey(window.location.pathname);
