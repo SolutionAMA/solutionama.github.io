@@ -1,6 +1,6 @@
 # Development Roadmap
 
-**Status:** Proposed sequence\
+**Status:** Proposed sequence  
 **Initial target:** SolutionAMA
 
 ## Phase 1 — Foundations
