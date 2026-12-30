@@ -32,15 +32,11 @@ This is an example, not an approved change to the live repository.
 
 A possible MkDocs-style mapping is:
 
-  ----------------------------------------------------------------------------------------
-  Source file                                  Example URL
-  -------------------------------------------- -------------------------------------------
-  `community/announcements/welcome.md`         `/community/announcements/welcome/`
-
-  `community/questions/markdown-question.md`   `/community/questions/markdown-question/`
-
-  `community/guides/getting-started.md`        `/community/guides/getting-started/`
-  ----------------------------------------------------------------------------------------
+| Source file | Example URL |
+| --- | --- |
+| `community/announcements/welcome.md` | `/community/announcements/welcome/` |
+| `community/questions/markdown-question.md` | `/community/questions/markdown-question/` |
+| `community/guides/getting-started.md` | `/community/guides/getting-started/` |
 
 Actual URL behavior depends on the site's MkDocs configuration and must
 be tested.
