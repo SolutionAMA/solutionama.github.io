@@ -1,90 +1,75 @@
-# Multi-site Content and Presentation
+# 다중 사이트 콘텐츠와 표현
 
-**Status:** Confirmed direction; implementation model proposed
+**상태:** 기본 방향 확정, 구현 모델 제안
 
-## 1. Objective
+## 1. 목표
 
-A single reusable content source should be capable of appearing on
-different sites with distinct visual identities and presentation
-structures.
+하나의 재사용 가능한 콘텐츠 원본을 각기 다른 시각적 정체성과 표현 구조를 가진 여러 사이트에서 사용할 수 있도록 합니다.
 
-The goal is not to make five sites look alike. It is to reuse content
-where appropriate while allowing each site to preserve its own purpose,
-navigation, layout, and visual language.
+목표는 다섯 사이트를 똑같이 보이게 만드는 것이 아닙니다. 적절한 콘텐츠는 재사용하되 각 사이트의 목적, 메뉴, 레이아웃 및 시각적 특성은 유지하는 것입니다.
 
-## 2. Target Sites
+## 2. 대상 사이트
 
-  Site          Intended presentation emphasis
-  ------------- --------------------------------------------------
-  KJVAMA        Bible study and readable study material
-  OPSHUBAMA     Operations, procedures, and technical guidance
-  WORKHUBAMA    Projects, workflows, and work execution
-  ENG4KOR       Language learning and educational material
-  SolutionAMA   Solutions, technology, and project documentation
+| 사이트 | 주요 표현 방향 |
+| --- | --- |
+| KJVAMA | 성경 공부 및 읽기 쉬운 학습 자료 |
+| OPSHUBAMA | 운영, 절차 및 기술 지침 |
+| WORKHUBAMA | 프로젝트, 작업 흐름 및 업무 실행 |
+| ENG4KOR | 언어 학습 및 교육 자료 |
+| SolutionAMA | 솔루션, 기술 및 프로젝트 문서 |
 
-These are broad positioning descriptions, not final theme
-specifications.
+위 설명은 각 사이트의 큰 방향을 나타내며 최종 테마 사양은 아닙니다.
 
-## 3. Separation of Responsibilities
+## 3. 책임의 분리
 
--   **Content:** Meaning and body of the document.
--   **Site configuration:** Repository, language, content path, URL
-    rules, and capabilities.
--   **Presentation:** Theme, templates, components, layout, typography,
-    and styling.
--   **Repository:** Stored files and version history.
+- **콘텐츠:** 문서의 의미와 본문
+- **사이트 설정:** 저장소, 언어, 콘텐츠 경로, URL 규칙 및 기능
+- **표현:** 테마, 템플릿, 구성 요소, 레이아웃, 타이포그래피 및 스타일
+- **저장소:** 파일과 버전 이력
 
-A site should not need to change the meaning of shared content merely to
-apply its own design.
+사이트별 디자인을 적용하기 위해 공유 콘텐츠의 의미를 바꿀 필요가 없어야 합니다.
 
-## 4. Shared Source Versus Site Copies
+## 4. 공유 원본과 사이트별 사본
 
-Two distribution models are possible.
+두 가지 배포 모델을 검토할 수 있습니다.
 
-### Model A --- Shared canonical source
+### 모델 A — 공유 기준 원본
 
-A central content source is referenced or imported by each site during
-its build.
+중앙 콘텐츠 원본을 각 사이트가 빌드 과정에서 참조하거나 가져옵니다.
 
-Advantages: - One canonical source. - Corrections can flow to multiple
-sites. - Less duplicated source content.
+장점:
+- 기준 원본을 하나로 유지할 수 있습니다.
+- 수정 사항을 여러 사이트에 반영할 수 있습니다.
+- 원본 콘텐츠의 중복을 줄일 수 있습니다.
 
-Considerations: - Build pipelines need a reliable dependency or
-synchronization mechanism. - Version pinning and rollback must be
-defined. - A source update may affect several sites.
+검토 사항:
+- 빌드 파이프라인에 안정적인 의존성 또는 동기화 방식이 필요합니다.
+- 버전 고정과 롤백 정책을 정의해야 합니다.
+- 원본 변경이 여러 사이트에 영향을 줄 수 있습니다.
 
-### Model B --- Per-site repository copies
+### 모델 B — 사이트별 저장소 사본
 
-A common source is authored once and synchronized into selected site
-repositories. Each repository contains its own copy and applies its own
-presentation.
+공통 원본을 한 번 작성한 뒤 선택한 사이트 저장소로 동기화합니다. 각 저장소는 자체 사본을 보유하고 사이트별 표현을 적용합니다.
 
-Advantages: - Each site can build independently. - Site-specific edits
-can be made locally.
+장점:
+- 각 사이트를 독립적으로 빌드할 수 있습니다.
+- 사이트별 수정이 가능합니다.
 
-Considerations: - Copies can drift. - Synchronization and conflict
-resolution are required. - Canonical ownership rules must be explicit.
+검토 사항:
+- 사본 간 내용이 달라질 수 있습니다.
+- 동기화 및 충돌 해결 절차가 필요합니다.
+- 원본 소유 및 관리 규칙을 명확히 해야 합니다.
 
-**Pending decision:** Select the distribution model after examining the
-five repositories and their build workflows. Shared content does not
-mean every site must publish every document.
+**보류된 결정:** 다섯 저장소와 각 빌드 워크플로를 검토한 후 배포 모델을 선택합니다. 공유 콘텐츠라고 해서 모든 사이트에 모든 문서를 게시해야 하는 것은 아닙니다.
 
-## 5. Content Portability
+## 5. 콘텐츠 이식성
 
-Reusable content should prefer semantic Markdown structures and a
-documented set of extensions. Avoid unnecessary site-specific CSS
-classes and HTML structures in shared source.
+재사용 가능한 콘텐츠는 의미가 명확한 Markdown 구조와 문서화된 확장 기능을 우선 사용해야 합니다. 공유 원본에 특정 사이트 전용 CSS 클래스나 HTML 구조를 불필요하게 포함하지 않습니다.
 
-A common syntax must be tested against each target site's actual
-MkDocs/Python-Markdown configuration. Markdig preview behavior alone
-does not guarantee compatibility with published sites.
+공통 문법은 각 대상 사이트의 실제 MkDocs/Python-Markdown 설정에서 테스트해야 합니다. Markdig 미리 보기만으로 게시 사이트와의 호환성이 보장되지는 않습니다.
 
-## 6. Preview Strategy
+## 6. 미리 보기 전략
 
-The editor should preview content in the context of a selected site
-profile.
+편집기는 선택한 사이트 프로필의 맥락에서 콘텐츠를 미리 볼 수 있어야 합니다.
 
-Validate headings and anchors, lists, tables, links, images, code
-blocks, admonitions, embedded HTML, custom Markdown extensions, and
-theme-specific components. Identify preview features that differ from
-the actual site renderer.
+제목과 앵커, 목록, 표, 링크, 이미지, 코드 블록, Admonition, 임베디드 HTML, 사용자 정의 Markdown 확장 및 테마 전용 구성 요소를 검증합니다. 실제 사이트 렌더러와 차이가 나는 미리 보기 기능도 식별하고 문서화해야 합니다.
