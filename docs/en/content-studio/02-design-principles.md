@@ -1,86 +1,94 @@
 # Design Principles
 
 **Status:** Foundational baseline  
-**Scope:** SolutionAMA Content Studio and future multi-site support
+**Scope:** SolutionAMA content operations and supporting tools
 
-These principles capture the direction agreed during planning. They
-guide architecture but do not imply that every technical detail or
-package has been selected.
+These principles guide how SolutionAMA operates and how supporting tools are evaluated and designed. They distinguish the direction of the content practice from technical implementation choices. A proposed capability or technology is not considered selected merely because it appears in this document.
 
-## 1. Document-first Architecture — Confirmed
+## 1. Content First
 
-Content is primarily represented as independent Markdown documents
-rather than rows containing complete article bodies in a central
-application database.
+Content development is the primary activity. Technology, platforms, and tools exist to support meaningful content work rather than becoming ends in themselves.
 
-Examples include announcements, articles, guides, FAQs, reference
-documents, and static knowledge-base entries. A document should normally
-have a clear repository path and corresponding site URL.
+Time and effort should prioritize discovery, research, thinking, documentation, preparation, broadcasting, production, editing, publishing, review, and improvement.
 
-## 2. GitHub as the Source of Truth — Confirmed
+## 2. Workflow Before Software
 
-Committed Markdown source files in the relevant GitHub repository are
-the canonical content. The application may keep temporary editing state
-and operational metadata, but it should not maintain a second
-authoritative copy of document bodies in its database.
+Establish and test the content workflow through real activity before building substantial software around it. Identify recurring friction from actual use, then decide whether a change in practice, an existing tool, a small automation, or custom software is the appropriate response.
 
-GitHub commit history provides version history for committed content.
-The application should expose relevant history and detect conflicts
-before overwriting changes.
+A software feature is not justified only because it is technically possible or appears useful in theory.
 
-## 3. Minimal Publishing Workflow — Confirmed
+## 3. Documentation as a Working Knowledge Base
 
-The normal workflow should minimize separate publishing operations.
-Saving a document to GitHub is the primary content operation; the
-repository's existing automation builds and deploys the site.
+Documentation should preserve context and support future work, not merely archive completed material. Ideas, research, topic documents, session records, decisions, references, and media should be organized and linked so that they can be found, reviewed, maintained, and reused.
 
-A separate publishing action may be considered for batch commits or
-controlled release workflows, but it is not required for every document.
+The documentation site is the initial structured workspace for this knowledge base.
 
-## 4. Content and Presentation Separation — Confirmed
+## 4. Continuity Across the Content Lifecycle
 
-The meaning and body of reusable content should be separated from
-site-specific visual presentation. Shared content should not depend
-unnecessarily on CSS classes, navigation structures, or layout
-conventions belonging to one site.
+Preparation, live sessions, recordings, editing, publication, and follow-up work should be connected. A session should produce a useful record of what happened and what may happen next. Published media should link back to its source topics and relevant session records where practical.
 
-Each site may render the same content using its own templates, styles,
-navigation, and components.
+The workflow should be adaptable rather than a rigid checklist.
 
-## 5. Multi-site Reusability — Confirmed Direction
+## 5. Sustainable and Practical Operations
 
-The architecture should support SolutionAMA, KJVAMA, OPSHUBAMA,
-WORKHUBAMA, and ENG4KOR over time. SolutionAMA is the first
-implementation target. The other sites do not need to be implemented
-simultaneously.
+The operating model should protect time and energy for meaningful work and allow appropriate rest. Record keeping and administration should be proportionate to their value and should reduce future effort rather than create unnecessary overhead.
 
-## 6. Database Restraint — Confirmed
+Progress should not be measured only by broadcast hours or publication volume.
 
-The database should be reserved for application concerns that benefit
-from structured, transactional storage, such as user accounts,
-authorization, repository configuration, operational settings, and audit
-records.
+## 6. Automate Repetition, Preserve Human Judgment
 
-The database should not become the canonical store for Markdown document
-bodies.
+Automation may handle repetitive administration, status tracking, routine checks, and predictable transformations. Research, interpretation, judgment, expression, and creative decisions remain the creator's responsibility unless a specific task is deliberately and appropriately delegated.
 
-## 7. Preserve Source Content — Confirmed
+## 7. Keep the Software Simple
 
-The editor and preview pipeline must not silently rewrite Markdown
-source into rendered or sanitized HTML. The original Markdown remains
-the saved artifact. Sanitization applies to preview output, not as an
-automatic replacement for source.
+Prefer existing services and straightforward workflows when they adequately meet the need. Avoid building a large, multi-purpose application before the operating model and recurring requirements have been validated.
 
-## 8. Explicit Decision Status — Confirmed
+Add capabilities incrementally and account for their ongoing maintenance cost.
 
-Documents must distinguish confirmed decisions from proposals and open
-questions. A library, package, API, or implementation pattern is not
-selected merely because it appears in a proposal.
+## 8. Documents as Independent Content Artifacts
 
-## 9. Quality and Safety — Proposed
+For documentation managed through GitHub and MkDocs, use independent Markdown documents as the primary content artifacts. A document should normally have a clear repository path and corresponding site URL.
 
-1. Detect stale edits and GitHub version conflicts before overwriting content.
-2. Validate repository paths and prevent path traversal.
-3. Treat embedded HTML as untrusted at the preview boundary and define an explicit allowlist.
+Examples include topic documents, guides, announcements, FAQs, references, session records, and project documentation. Not every kind of operational data must be represented as a Markdown file.
+
+## 9. GitHub and Deployment as the Current Documentation Backbone
+
+For the existing documentation sites, committed source files in the relevant GitHub repository are the canonical version of the documentation. GitHub history provides a record of committed changes, while the existing build and deployment workflow publishes the site.
+
+Do not introduce a second authoritative copy of Markdown document bodies in an application database without a demonstrated need. Temporary editing state and operational metadata may be stored separately when justified.
+
+## 10. Separate Content from Presentation and Distribution
+
+Keep the meaning and reusable body of content distinct from site-specific navigation, layout, and styling. Distribution channels such as live-streaming services and video platforms are ways to share content; they should not become the only place where its underlying knowledge and context exist.
+
+Where the same content is used across sites, provide suitable presentation and language adaptations without losing the relationship to the source.
+
+## 11. Preserve Source Content and Make Changes Explicit
+
+Editing and preview systems must preserve the original Markdown source. Preview rendering or sanitization must not silently replace the saved source with generated HTML.
+
+Changes to content, paths, navigation, or publication state should be explicit and reviewable. Detect stale edits and version conflicts before overwriting changes.
+
+## 12. Security, Quality, and Operational Safety
+
+Supporting tools and workflows should:
+
+1. Validate repository paths and prevent path traversal.
+2. Enforce server-side authorization for protected operations.
+3. Treat embedded HTML and other user-controlled input as untrusted at rendering boundaries and define an explicit allowlist.
 4. Avoid committing generated output, temporary files, or unnecessary binary assets.
-5. Keep site-specific behavior in configuration or presentation adapters.
+5. Protect repository credentials and avoid exposing secrets to clients or logs.
+6. Make destructive operations deliberate and recoverable where possible.
+7. Keep site-specific behavior in configuration or presentation adapters rather than leaking it into shared content logic.
+
+## 13. Multi-site Reusability
+
+The long-term direction may include SolutionAMA, KJVAMA, OPSHUBAMA, WORKHUBAMA, and ENG4KOR. SolutionAMA is the first environment in which the operating model and supporting tools are applied.
+
+Do not require simultaneous implementation across all sites. Add another site when the workflow, content requirements, and expected benefit justify the effort.
+
+## 14. Explicit Decision Status
+
+Project documents should distinguish confirmed direction, current practice, proposals, assumptions, and open questions. Technical libraries, packages, APIs, and implementation patterns remain unselected until an explicit decision is recorded.
+
+Review these principles as practical experience develops. Changes should be based on observed needs and their implications for the overall platform direction.
