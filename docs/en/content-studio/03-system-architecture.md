@@ -1,103 +1,116 @@
 # System Architecture
 
-**Status:** Proposed architecture  
-**Initial target:** SolutionAMA
+**Status:** Conceptual direction; implementation deferred until requirements are validated  
+**Scope:** Supporting systems for SolutionAMA content operations
 
-## 1. Architectural Overview
+## 1. Purpose and Boundary
 
-The application should be divided into four principal areas:
+SolutionAMA is a content-centered project, not an application defined by a predetermined technical architecture. The operating workflow comes first. This document records architectural boundaries and principles for tools that may be introduced after practical needs have been established.
 
-1.  Content Layer
-2.  Site Configuration Layer
-3.  Presentation Layer
-4.  Repository Layer
+The current content workspace is the MkDocs documentation site. GitHub stores committed Markdown source and history, and the existing build and deployment workflow publishes the site. These components form the current documentation backbone; they do not imply that a separate Content Studio application must be built.
 
-ASP.NET Core provides the authoring and management experience. GitHub
-stores committed content and history. The existing site build pipeline
-converts repository content into the hosted documentation website.
+## 2. Current Operating Architecture
 
-## 2. Logical Flow
+The current arrangement can be understood as four cooperating areas:
+
+1. **Content and knowledge:** Ideas, research, topic documents, session records, references, and follow-up work.
+2. **Production and distribution:** Live sessions, recordings, editing, videos, articles, and other publications.
+3. **Documentation and source control:** Markdown documents in GitHub repositories, organized and published through MkDocs.
+4. **People and external channels:** The creator, collaborators where applicable, audiences, and distribution platforms such as CHZZK and YouTube.
+
+These areas should be connected through clear references and practical records. No single platform should become the only place where the underlying knowledge and context exist.
+
+## 3. Conceptual Information Flow
 
 ```mermaid
 flowchart TD
-    A[Author] --> B[ASP.NET Core Content Studio]
-    B --> C[Content Layer<br/>Markdown source, metadata, document identity]
-    B --> D[Site Configuration Layer<br/>Site, language, repository, paths, URL rules]
-    B --> E[Presentation Layer<br/>Editor preview and site-specific profiles]
-    B --> F[Repository Layer<br/>GitHub files, commits, history, conflict checks]
-    C --> G[GitHub Repository]
-    D --> G
-    E --> G
-    F --> G
-    G --> H[Existing Build and Deployment Workflow]
-    H --> I[Hosted Documentation Site]
+    A[Ideas and Questions] --> B[Research and Development]
+    B --> C[Topic Documents and References]
+    C --> D[Preparation]
+    D --> E[Live Session or Production]
+    E --> F[Session Record and Recording]
+    F --> G[Review and Editing]
+    G --> H[Publication]
+    F --> I[Follow-up Work]
+    H --> C
+    I --> B
+    I --> C
+    C --> J[GitHub Markdown Repository]
+    J --> K[MkDocs Build and Deployment]
+    K --> L[Documentation Site]
 ```
 
-## 3. Content Layer
+This is an operating model, not a commitment to implement a new application or a fully automated pipeline.
 
-Responsibilities include reading and preserving Markdown source,
-managing document metadata, representing document identity and
-relationships, and supporting common content conventions without
-embedding site-specific presentation decisions.
+## 4. Content and Knowledge Responsibilities
 
-## 4. Site Configuration Layer
+The content workspace should make it possible to:
 
-Responsibilities include defining configured sites, associating a site
-with a GitHub repository and branch, defining content roots and language
-roots, defining path-to-URL conventions, and identifying preview
-profiles.
+- Preserve ideas, research findings, references, and topic development.
+- Connect related topics and supporting documents.
+- Prepare for sessions and record what actually occurred.
+- Link recordings and published media to relevant documents.
+- Track unresolved questions and follow-up work at a practical level.
+- Update source material as understanding changes.
 
-The first configured site is SolutionAMA.
+The initial implementation should use the existing Markdown and MkDocs capabilities wherever they are sufficient.
 
-## 5. Presentation Layer
+## 5. Supporting Tool Boundaries
 
-Responsibilities include rendering Markdown for editor preview, applying
-site-specific preview profiles, and keeping layout and styling separate
-from source content.
+If practical experience justifies additional tools, responsibilities may be separated into the following logical areas:
 
-The preview renderer must not be assumed to produce pixel-identical
-output to MkDocs. Parser extensions, HTML handling, navigation, theme
-behavior, and CSS can differ. The supported Markdown subset and parity
-tests must be defined.
+1. **Content access:** Reading and organizing source documents and their metadata.
+2. **Workflow support:** Linking topics, sessions, media, and follow-up items.
+3. **Presentation:** Providing previews or interfaces appropriate to a selected site and language.
+4. **Repository integration:** Accessing GitHub files, commits, and history.
+5. **Identity and permissions:** Protecting operations that require user-specific access.
+6. **Automation:** Performing predictable, repetitive checks or operations.
 
-## 6. Repository Layer
+These are conceptual boundaries. They do not require separate services, projects, or deployment units.
 
-Responsibilities include browsing files, reading Markdown source,
-creating/updating/moving/renaming/deleting files, creating commits,
-retrieving history, detecting external changes, and handling repository
-permissions.
+## 6. Data and Persistence
 
-Repository operations should be isolated behind an interface so the
-editor is not coupled directly to GitHub API details.
+Use Markdown and GitHub for documentation content where they remain appropriate. Do not duplicate document bodies in a database merely to support a proposed editor.
 
-## 7. Application Database
+Structured storage may become useful for user accounts, permissions, workflow state, session metadata, operational records, or other data that requires transactional updates and queries. The need, ownership, retention, and recovery requirements must be established before selecting a database.
 
-The database is for application state, not canonical document bodies.
-Candidate data includes users, permissions, site/repository
-configuration, and operational audit records. Whether a database is
-needed in the first release remains a design decision.
+The first operating workflow should not depend on introducing a database.
 
-## 8. Candidate Technology
+## 7. Technology Decisions
 
-These are candidates, not final package selections:
+The following technologies are part of the existing technical context or possible future candidates, not an approved application stack for immediate implementation:
 
-1.  ASP.NET Core on .NET 10
-2.  Bootstrap 5.3.7
-3.  CodeMirror 6 for browser-based Markdown editing
-4.  Markdig for .NET-side Markdown preview
-5.  HtmlSanitizer for preview-output sanitization
-6.  GitHub REST API for repository operations
+- ASP.NET Core and .NET for a future server-side application, if justified.
+- GitHub and its APIs for repository operations.
+- MkDocs and the current Python-based build configuration for documentation publishing.
+- Markdown and the site's configured extensions for source content.
+- Browser-based editing and .NET Markdown rendering libraries if a custom editor is later required.
+- Bootstrap or other presentation technologies where they fit an actual interface requirement.
 
-Versions, licensing, maintenance, API behavior, and compatibility must
-be verified before implementation.
+Before adoption, verify current support, compatibility, security, licensing, maintenance, and operational cost. Do not select a package solely because it appeared in an earlier proposal.
 
-## 9. Security Boundaries
+## 8. Security and Reliability Principles
 
-1.  Store GitHub credentials securely; never expose tokens to
-       browser-side code.
-2.  Apply least-privilege repository permissions.
-3.  Validate paths and repository targets on the server.
-4.  Sanitize rendered preview HTML according to an explicit policy.
-5.  Treat Markdown source as content, not executable application code.
-6.  Review iframe, script, style, event-handler, URL, and embedded-media
-    policies explicitly.
+Any future supporting system must:
+
+1. Keep repository credentials and secrets out of browser-side code and public repositories.
+2. Apply least-privilege access and server-side authorization.
+3. Validate repository targets, branches, and file paths.
+4. Detect stale versions and avoid silently overwriting external changes.
+5. Treat embedded HTML and user-controlled content as untrusted at rendering boundaries.
+6. Make destructive operations deliberate and recoverable where possible.
+7. Preserve source content and provide appropriate backup and recovery procedures.
+8. Avoid unnecessary services, dependencies, and operational complexity.
+
+## 9. Architecture Decision Gates
+
+A detailed application architecture should be prepared only after the following questions have practical answers:
+
+1. Which recurring workflow problem cannot be solved adequately with the current tools?
+2. Who needs the capability, and what actions must they perform?
+3. What information must be stored, and which source is authoritative?
+4. Does the need require a database, authentication, or multiple repositories?
+5. Can an existing tool or a small automation solve the problem more economically?
+6. What are the security, backup, hosting, and maintenance responsibilities?
+
+Until these questions are answered, this document remains a set of architectural boundaries rather than an implementation specification.
