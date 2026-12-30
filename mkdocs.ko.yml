@@ -44,6 +44,7 @@ nav:
       - 개요: about/index.md
   - 설계와 개발:
       - 개요: design/index.md
+  - Content Studio: content-studio/index.md
   - 프로젝트:
       - 개요: projects/index.md
   - 자료실:
