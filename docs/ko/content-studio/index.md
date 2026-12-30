@@ -8,17 +8,17 @@ SolutionAMA Content Studio는 Markdown 문서를 작성하고 미리 보고 관�
 
 ## 세부 문서
 
-- [프로젝트 개요](/ko/content-studio/01-project-overview/)
-- [설계 원칙](/ko/content-studio/02-design-principles/)
-- [시스템 아키텍처](/ko/content-studio/03-system-architecture/)
-- [콘텐츠 구조](/ko/content-studio/04-content-structure/)
-- [다중 사이트 콘텐츠와 표현](/ko/content-studio/05-multi-site-presentation/)
-- [GitHub 연동](/ko/content-studio/06-github-integration/)
-- [개발 로드맵](/ko/content-studio/07-development-roadmap/)
+1. [프로젝트 개요](/ko/content-studio/01-project-overview/)
+2. [설계 원칙](/ko/content-studio/02-design-principles/)
+3. [시스템 아키텍처](/ko/content-studio/03-system-architecture/)
+4. [콘텐츠 구조](/ko/content-studio/04-content-structure/)
+5. [다중 사이트 콘텐츠와 표현](/ko/content-studio/05-multi-site-presentation/)
+6. [GitHub 연동](/ko/content-studio/06-github-integration/)
+7. [개발 로드맵](/ko/content-studio/07-development-roadmap/)
 
 ## 결정 상태
 
-- **확정(Confirmed)** — 합의된 방향 또는 제약 사항
-- **제안(Proposed)** — 검증이나 승인이 필요한 권장 설계
-- **보류(Pending)** — 아직 결론을 내리지 않은 사항
-- **폐기(Deprecated)** — 이후 결정으로 대체된 사항
+1. **확정(Confirmed)** — 합의된 방향 또는 제약 사항
+2. **제안(Proposed)** — 검증이나 승인이 필요한 권장 설계
+3. **보류(Pending)** — 아직 결론을 내리지 않은 사항
+4. **폐기(Deprecated)** — 이후 결정으로 대체된 사항
