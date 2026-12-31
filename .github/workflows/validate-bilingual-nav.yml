@@ -25,13 +25,15 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
-      - name: Generate and validate bilingual navigation
-        run: python scripts/build_language_nav.py
       - name: Build English documentation
-        run: python -m mkdocs build --config-file mkdocs.generated.yml --clean --strict
+        run: python -m mkdocs build --config-file mkdocs.yml --clean --strict
       - name: Build Korean documentation
-        run: python -m mkdocs build --config-file mkdocs.ko.generated.yml --strict
-      - name: Verify generated language manifests
+        run: python -m mkdocs build --config-file mkdocs.ko.yml --strict
+      - name: Verify bilingual output
         run: |
-          test -s docs/en/language-map.json
-          test -s docs/ko/language-map.json
+          test -f site/en/index.html
+          test -f site/ko/index.html
+          test -f site/en/about/index.html
+          test -f site/ko/about/index.html
+          test -f site/en/content-operations/index.html
+          test -f site/ko/content-operations/index.html
