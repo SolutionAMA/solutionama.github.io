@@ -40,19 +40,26 @@
     }
     const pairedKeys = new Set(["/","/about/","/design/","/projects/","/resources/","/content-operations/","/content-operations/00-platform-vision-and-operating-principles/","/content-operations/01-project-overview/","/content-operations/02-design-principles/","/content-operations/03-system-architecture/","/content-operations/04-content-structure/","/content-operations/05-multi-site-presentation/","/content-operations/06-github-integration/","/content-operations/07-development-roadmap/", ...contentKeys.filter(item => item.startsWith("/content-studio/"))]);
     const content = document.querySelector(".md-content__inner");
-    if (content && !content.querySelector(".solutionama-document-language-switch")) {
+    if (content) {
       const key = currentKey(window.location.pathname);
+      let nav = content.querySelector(".solutionama-document-language-switch");
       if (pairedKeys.has(key)) {
-        const heading = content.querySelector("h1");
-        if (heading) {
-          const nav = document.createElement("nav");
-          nav.className = "solutionama-document-language-switch";
-          nav.setAttribute("aria-label", "Document language");
+        if (!nav) {
+          const heading = content.querySelector("h1");
+          if (heading) {
+            nav = document.createElement("nav");
+            nav.className = "solutionama-document-language-switch";
+            nav.setAttribute("aria-label", "Document language");
+            heading.insertAdjacentElement("afterend", nav);
+          }
+        }
+        if (nav) {
           nav.innerHTML =
             '<a href="/en' + key + '" lang="en"' + (language === "en" ? ' aria-current="page"' : "") + '>English</a>' +
             '<a href="/ko' + key + '" lang="ko"' + (language === "ko" ? ' aria-current="page"' : "") + '>Korean</a>';
-          heading.insertAdjacentElement("afterend", nav);
         }
+      } else if (nav) {
+        nav.remove();
       }
     }
 
