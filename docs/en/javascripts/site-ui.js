@@ -28,12 +28,15 @@
     const key = currentKey(window.location.pathname);
     const page = pages.find(item => item.key === key) || (contentKeys.includes(key) ? { en: "/en" + key, ko: "/ko" + key } : pages[0]);
     const header = document.querySelector(".md-header__inner");
-    if (header && !header.querySelector(".solutionama-language-switch")) {
-      const nav = document.createElement("nav");
-      nav.className = "solutionama-language-switch";
-      nav.setAttribute("aria-label", "Language");
-      nav.innerHTML = '<a href="' + page.en + '" lang="en" aria-current="page">English</a><span aria-hidden="true">|</span><a href="' + page.ko + '" lang="ko">Korean</a>';
-      header.appendChild(nav);
+    if (header) {
+      let nav = header.querySelector(".solutionama-language-switch");
+      if (!nav) {
+        nav = document.createElement("nav");
+        nav.className = "solutionama-language-switch";
+        nav.setAttribute("aria-label", "Language");
+        header.appendChild(nav);
+      }
+      nav.innerHTML = '<a href="' + page.en + '" lang="en"' + (language === "en" ? ' aria-current="page"' : "") + '>English</a><span aria-hidden="true">|</span><a href="' + page.ko + '" lang="ko"' + (language === "ko" ? ' aria-current="page"' : "") + '>Korean</a>';
     }
     const pairedKeys = new Set(["/","/about/","/design/","/projects/","/resources/","/content-operations/","/content-operations/00-platform-vision-and-operating-principles/","/content-operations/01-project-overview/","/content-operations/02-design-principles/","/content-operations/03-system-architecture/","/content-operations/04-content-structure/","/content-operations/05-multi-site-presentation/","/content-operations/06-github-integration/","/content-operations/07-development-roadmap/", ...contentKeys.filter(item => item.startsWith("/content-studio/"))]);
     const content = document.querySelector(".md-content__inner");
