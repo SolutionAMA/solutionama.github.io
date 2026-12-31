@@ -8,6 +8,17 @@
     { key: "/projects/", en: "/en/projects/", ko: "/ko/projects/" },
     { key: "/resources/", en: "/en/resources/", ko: "/ko/resources/" }
   ];
+  const contentKeys = [
+    "/content-operations/", "/content-operations/00-platform-vision-and-operating-principles/",
+    "/content-operations/01-project-overview/", "/content-operations/02-design-principles/",
+    "/content-operations/03-system-architecture/", "/content-operations/04-content-structure/",
+    "/content-operations/05-multi-site-presentation/", "/content-operations/06-github-integration/",
+    "/content-operations/07-development-roadmap/", "/content-studio/",
+    "/content-studio/00-platform-vision-and-operating-principles/", "/content-studio/01-project-overview/",
+    "/content-studio/02-design-principles/", "/content-studio/03-system-architecture/",
+    "/content-studio/04-content-structure/", "/content-studio/05-multi-site-presentation/",
+    "/content-studio/06-github-integration/", "/content-studio/07-development-roadmap/"
+  ];
   function currentKey(path) {
     const clean = path.replace(/^\/(en|ko)(?=\/|$)/, "").replace(/index\.html$/, "");
     if (!clean || clean === "/") return "/";
@@ -15,7 +26,7 @@
   }
   function render() {
     const key = currentKey(window.location.pathname);
-    const page = pages.find(item => item.key === key) || pages[0];
+    const page = pages.find(item => item.key === key) || (contentKeys.includes(key) ? { en: "/en" + key, ko: "/ko" + key } : pages[0]);
     const header = document.querySelector(".md-header__inner");
     if (header && !header.querySelector(".solutionama-language-switch")) {
       const nav = document.createElement("nav");
@@ -24,7 +35,7 @@
       nav.innerHTML = '<a href="' + page.en + '" lang="en" aria-current="page">English</a><span aria-hidden="true">|</span><a href="' + page.ko + '" lang="ko">Korean</a>';
       header.appendChild(nav);
     }
-    const pairedKeys = new Set(["/","/about/","/design/","/projects/","/resources/","/content-operations/","/content-operations/00-platform-vision-and-operating-principles/","/content-operations/01-project-overview/","/content-operations/02-design-principles/","/content-operations/03-system-architecture/","/content-operations/04-content-structure/","/content-operations/05-multi-site-presentation/","/content-operations/06-github-integration/","/content-operations/07-development-roadmap/"]);
+    const pairedKeys = new Set(["/","/about/","/design/","/projects/","/resources/","/content-operations/","/content-operations/00-platform-vision-and-operating-principles/","/content-operations/01-project-overview/","/content-operations/02-design-principles/","/content-operations/03-system-architecture/","/content-operations/04-content-structure/","/content-operations/05-multi-site-presentation/","/content-operations/06-github-integration/","/content-operations/07-development-roadmap/", ...contentKeys.filter(item => item.startsWith("/content-studio/"))]);
     const content = document.querySelector(".md-content__inner");
     if (content && !content.querySelector(".solutionama-document-language-switch")) {
       const key = currentKey(window.location.pathname);
