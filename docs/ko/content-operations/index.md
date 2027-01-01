@@ -16,6 +16,7 @@
 6. [다중 사이트 콘텐츠와 표현](/ko/content-operations/05-multi-site-presentation/)
 7. [GitHub 연동](/ko/content-operations/06-github-integration/)
 8. [개발 로드맵](/ko/content-operations/07-development-roadmap/)
+9. [동기부여와 실무 콘텐츠](/ko/content-operations/08-motivational-themes-and-practical-content/)
 
 ## 결정 상태
 
