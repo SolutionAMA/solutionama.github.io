@@ -16,6 +16,7 @@ This documentation is a planning and operating baseline. It does not define Solu
 6. [Multi-Site Content & Presentation](/en/content-operations/05-multi-site-presentation/)
 7. [GitHub Integration](/en/content-operations/06-github-integration/)
 8. [Development Roadmap](/en/content-operations/07-development-roadmap/)
+9. [Motivational Themes & Practical Content](/en/content-operations/08-motivational-themes-and-practical-content/)
 
 ## Decision Status
 
