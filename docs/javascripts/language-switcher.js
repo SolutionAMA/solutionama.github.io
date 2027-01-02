@@ -2,10 +2,9 @@
   function update() {
     const currentPath = window.location.pathname;
     const korean = /^\/ko(?:\/|$)/.test(currentPath);
-    const languagePrefix = korean ? "/ko" : "/en";
     const pagePath = currentPath.replace(/^\/(?:en|ko)(?=\/|$)/, "") || "/";
-    const enPath = "/en" + (pagePath.startsWith("/") ? pagePath : "/" + pagePath);
-    const koPath = "/ko" + (pagePath.startsWith("/") ? pagePath : "/" + pagePath);
+    const enPath = "/en" + pagePath;
+    const koPath = "/ko" + pagePath;
 
     document.documentElement.lang = korean ? "ko" : "en";
     document.querySelectorAll(".solutionama-language-switch").forEach((el) => el.remove());
@@ -23,9 +22,16 @@
     header.appendChild(nav);
   }
 
+  // Render immediately on the initial page load. document$ is a Subject,
+  // so subscribing alone does not replay the current page.
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", update, { once: true });
+  } else {
+    update();
+  }
+
+  // Re-render after MkDocs Material instant navigation.
   if (typeof document$ !== "undefined" && document$?.subscribe) {
     document$.subscribe(update);
-  } else {
-    document.addEventListener("DOMContentLoaded", update);
   }
 })();
