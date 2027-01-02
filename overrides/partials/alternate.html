@@ -1,0 +1,14 @@
+{# Build the matching URL from the current page path. #}
+{% set current = page.url %}
+{% if config.extra.language == "ko" %}
+  {% set en_href = "https://solutionama.com/en/" ~ current %}
+  {% set ko_href = "https://solutionama.com/ko/" ~ current %}
+{% else %}
+  {% set en_href = "https://solutionama.com/en/" ~ current %}
+  {% set ko_href = "https://solutionama.com/ko/" ~ current %}
+{% endif %}
+<nav class="solutionama-language-switch" aria-label="Language">
+  <a href="{{ en_href }}" lang="en"{% if config.extra.language == "en" %} aria-current="page"{% endif %}>English</a>
+  <span aria-hidden="true">|</span>
+  <a href="{{ ko_href }}" lang="ko"{% if config.extra.language == "ko" %} aria-current="page"{% endif %}>Korean</a>
+</nav>
