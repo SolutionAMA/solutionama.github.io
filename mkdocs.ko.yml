@@ -8,13 +8,6 @@ copyright: "&copy; 2026 SolutionAMA. All rights reserved."
 
 extra:
   language: ko
-  alternate:
-    - lang: en
-      name: English
-      link: https://solutionama.com/en/
-    - lang: ko
-      name: Korean
-      link: https://solutionama.com/ko/
 extra_css:
   - stylesheets/solutionama.css?v=20270102-02
 extra_javascript:
@@ -22,7 +15,6 @@ extra_javascript:
 
 theme:
   name: material
-  custom_dir: overrides
   language: ko
   features:
     - navigation.instant
