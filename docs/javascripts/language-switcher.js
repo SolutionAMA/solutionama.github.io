@@ -1,37 +1,48 @@
 (() => {
-  function update() {
-    const currentPath = window.location.pathname;
-    const korean = /^\/ko(?:\/|$)/.test(currentPath);
-    const pagePath = currentPath.replace(/^\/(?:en|ko)(?=\/|$)/, "") || "/";
-    const enPath = "/en" + pagePath;
-    const koPath = "/ko" + pagePath;
+  const render = () => {
+    const path = window.location.pathname;
+    const isKorean = /^\/ko(?:\/|$)/.test(path);
+    const page = path.replace(/^\/(?:en|ko)(?=\/|$)/, "") || "/";
+    const enHref = "/en" + page;
+    const koHref = "/ko" + page;
 
-    document.documentElement.lang = korean ? "ko" : "en";
-    document.querySelectorAll(".solutionama-language-switch").forEach((el) => el.remove());
+    document.documentElement.lang = isKorean ? "ko" : "en";
 
-    const header = document.querySelector(".md-header__inner");
-    if (!header) return;
+    let header = document.querySelector(".md-header__inner");
+    if (!header) header = document.querySelector(".md-header");
+    if (!header) return false;
 
-    const nav = document.createElement("nav");
-    nav.className = "solutionama-language-switch";
-    nav.setAttribute("aria-label", "Language");
+    let nav = header.querySelector(".solutionama-language-switch");
+    if (!nav) {
+      nav = document.createElement("nav");
+      nav.className = "solutionama-language-switch";
+      nav.setAttribute("aria-label", "Language");
+      header.appendChild(nav);
+    }
+
     nav.innerHTML =
-      '<a href="' + enPath + '" lang="en"' + (!korean ? ' aria-current="page"' : "") + '>English</a>' +
+      '<a href="' + enHref + '" lang="en"' + (!isKorean ? ' aria-current="page"' : "") + '>English</a>' +
       '<span aria-hidden="true">|</span>' +
-      '<a href="' + koPath + '" lang="ko"' + (korean ? ' aria-current="page"' : "") + '>Korean</a>';
-    header.appendChild(nav);
-  }
+      '<a href="' + koHref + '" lang="ko"' + (isKorean ? ' aria-current="page"' : "") + '>Korean</a>';
+    return true;
+  };
 
-  // Render immediately on the initial page load. document$ is a Subject,
-  // so subscribing alone does not replay the current page.
+  const start = () => {
+    if (!render()) {
+      const observer = new MutationObserver(() => {
+        if (render()) observer.disconnect();
+      });
+      observer.observe(document.documentElement, { childList: true, subtree: true });
+    }
+  };
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", update, { once: true });
+    document.addEventListener("DOMContentLoaded", start, { once: true });
   } else {
-    update();
+    start();
   }
 
-  // Re-render after MkDocs Material instant navigation.
   if (typeof document$ !== "undefined" && document$?.subscribe) {
-    document$.subscribe(update);
+    document$.subscribe(() => render());
   }
 })();
