@@ -42,8 +42,13 @@ The initial member identity model follows these conventions:
 |---|---|
 | `internal_user_id` | Stable internal primary key (`uniqueidentifier`). |
 | `external_user_id` | External identifier, initially an email address, protected by a unique index. |
+| `name` | The member's real or registered name. It may be nullable depending on the consuming application's requirements. |
+| `display_name` | The name shown in the user interface; the member's public-facing display name. |
+| `status` | The member's own lifecycle status, not an authentication or authorization status. |
+| `created_at` | The time the member record was created. |
+| `updated_at` | The time the member record was last updated. |
 
-The internal identifier is the durable key used by the application. The external identifier is a lookup value and may change under an explicitly defined update operation. Do not use the email address as the primary key.
+The internal identifier is the durable key used by the application. The external identifier is a lookup value and may change under an explicitly defined update operation. Do not use the email address as the primary key. `name` and `display_name` serve different purposes: `name` is the real or registered name, while `display_name` is the name presented in the user interface.
 
 The physical table name is `member`. Database identifiers follow lowercase `snake_case` naming.
 
