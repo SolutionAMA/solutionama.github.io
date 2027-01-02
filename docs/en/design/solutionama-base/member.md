@@ -1,106 +1,83 @@
-# Member Component Architecture
+# Member Component Design
 
 ## 1. Purpose
 
-`SolutionAMA.Base.Member` provides reusable member-domain capabilities for SolutionAMA applications. It owns member identity, profile data, and member lifecycle state. It does not own authentication, password handling, or authorization decisions.
+`SolutionAMA.Base.Member` manages basic information and customer relationships for individual or organizational customers. It holds only the information needed to represent a customer. It is not the center for managing activities, progress, outcomes, or history.
+
+The guiding principle is **Keep Member Simple. Manage Activities Through Account.**
 
 ## 2. Responsibilities
 
-The component is responsible for:
+Member is responsible for:
 
-- Representing a member and its stable internal identity.
-- Representing externally supplied identifiers used to locate a member.
-- Managing member profile data.
-- Managing the member's lifecycle status.
-- Defining member-oriented operations required by consuming applications.
-- Persisting member data through `SolutionAMA.Base.Database` and Dapper.
+- Managing basic information for individual or organizational customers.
+- Managing a member's name and display name.
+- Managing simple member-specific information required by a site.
+- Managing the basic status of the customer relationship.
+- Creating a Member and updating its basic information.
 
-The component does not provide:
+Member is not responsible for:
 
-- Password hashing, password verification, or credential storage.
-- Login, authentication flows, tokens, or session management.
-- Role, permission, policy, or access-control evaluation.
-- ASP.NET Core controllers, endpoints, or UI.
-- Application-specific onboarding or business workflows.
+- Managing external identifiers such as email addresses or login IDs that belong to Account.
+- Login, authentication credentials, tokens, or sessions.
+- Roles, permissions, policies, or access-control decisions.
+- Education, training, projects, or other activities.
+- Activity status, progress, outcomes, or long-term history.
+- Tracking and connecting activity data.
 
-## 3. Project Dependencies
+## 3. Identity Model
 
-`SolutionAMA.Base.Member` may reference:
-
-- `SolutionAMA.Base.Database` for provider-neutral connection creation and Dapper-based data access.
-- `SolutionAMA.Base.Common` only when a concrete shared primitive is required.
-
-The Member component must not reference a concrete database provider. Provider selection and connection-string configuration belong to the consuming application.
-
-Security and Authorization remain separate components. Member data may be associated with authentication identities by the consuming application, but Member does not implement authentication.
-
-## 4. Identity Model
-
-The initial member identity model follows these conventions:
+A Member has its own stable internal identifier.
 
 | Field | Purpose |
 |---|---|
-| `internal_user_id` | Stable internal primary key (`uniqueidentifier`). |
-| `external_user_id` | External identifier, initially an email address, protected by a unique index. |
-| `name` | The member's real or registered name. It may be nullable depending on the consuming application's requirements. |
-| `display_name` | The name shown in the user interface; the member's public-facing display name. |
-| `status` | The member's own lifecycle status, not an authentication or authorization status. |
-| `created_at` | The time the member record was created. |
-| `updated_at` | The time the member record was last updated. |
+| `member_id` | Internal primary key for the Member, using `uniqueidentifier`. |
+| `name` | Individual customer's name or organization customer's name. |
+| `display_name` | Name displayed in the user interface. |
+| `status` | Basic status of the customer relationship. |
+| `created_at` | Time the Member was created. |
+| `updated_at` | Time the Member information was last updated. |
 
-The internal identifier is the durable key used by the application. The external identifier is a lookup value and may change under an explicitly defined update operation. Do not use the email address as the primary key. `name` and `display_name` serve different purposes: `name` is the real or registered name, while `display_name` is the name presented in the user interface.
+Member does not use an email address as its external identifier or primary key. External identifiers related to email and login are designed within the responsibility boundaries of Account and the authentication components.
 
-The physical table name is `member`. Database identifiers follow lowercase `snake_case` naming.
+The exact column set, nullability, length limits, and required fields for each customer type must be finalized during schema design after reviewing the first consuming application's requirements.
 
-The initial member lifecycle uses these four statuses:
+## 4. Relationship Between Member and Account
 
-| Status | Meaning |
-|---|---|
-| `pending` | The registration process is in progress. |
-| `active` | The member is in normal active standing. |
-| `suspended` | The member's use of the service is suspended. Member data is retained. |
-| `withdrawn` | The member has withdrawn. The record is retained as withdrawn rather than physically deleted. |
+Member represents the customer relationship. Account provides an independent management identity through which related activities and history can be connected.
 
-The `status` field represents only the member-domain lifecycle. It must not directly determine whether login is allowed or whether the member may access a particular resource. The initial allowed status transitions are:
+They have distinct responsibilities. Member is not assumed to own the identity or lifecycle of an Account. Where a business process needs to associate an Account with a customer, owner, or other related party, that relationship is defined explicitly.
 
-| Current status | Allowed next status |
-|---|---|
-| `pending` | `active`, `withdrawn` |
-| `active` | `suspended`, `withdrawn` |
-| `suspended` | `active`, `withdrawn` |
-| `withdrawn` | None; it is a terminal state. |
+Even in a simple service that starts with one individual customer, activity data should generally be designed around Account rather than linked directly to Member. This reduces the need to reshape the activity model around Member if organizational customers, multiple activity types, or changes in customer relationships arise later.
 
-`withdrawn` is irreversible and terminal. No transition is provided to reactivate a withdrawn member. Whether a new registration may reuse the same external identifier (for example, an email address), and how the existing withdrawn record and new member record should be handled if reuse is allowed, must be decided in a separate design that accounts for the unique-index policy.
+## 5. Boundary for Activity Data
 
-The exact column set, nullability, length limits, and normalization rules must be finalized in the database schema design before implementation.
+Activity data should generally reference the stable internal Account identifier, `account_id`.
 
-## 5. Initial Domain Scope
+The following data should not be linked directly to Member:
 
-The first implementation should stay deliberately small:
+- Activity and participation records.
+- Activity-specific status and progress history.
+- Education, training, project outcomes, and performance data.
+- Long-term activity history across multiple environments.
 
-- Member identity.
-- Basic profile fields required by the first consuming application.
-- Member status and status transitions.
-- Creation and update timestamps where required by the shared data model.
+Each activity retains its own data and lifecycle. Account does not combine every activity into one table; it provides a stable reference through which related activity records can be connected and managed continuously.
 
-Do not add profile preferences, audit history, social identities, multi-tenant membership, or elaborate lifecycle workflows until a real consuming scenario requires them.
+## 6. Email and External Identifiers
 
-## 6. Data Access
+Information needed for Account's activity and identity paths, such as email addresses and external platform identifiers, does not belong in Member.
 
-The component uses `IDbConnectionFactory` from `SolutionAMA.Base.Database` and Dapper directly.
+Basic information for a withdrawn or closed Member and external identifiers held by Account are managed under separate responsibilities. Email normalization, uniqueness, changes, and reuse policies are defined in the Account design rather than coupled to the Member identity model.
 
-Data access operations should:
+Security is responsible for verifying email ownership for authentication and managing login credentials. An identical email address alone must not be treated as proof that two records represent the same person or that a person owns previously recorded activity history.
 
-- Create and dispose a connection within the operation or explicit unit of work.
-- Use asynchronous Dapper APIs.
-- Accept and pass `CancellationToken` values.
-- Parameterize all SQL inputs.
-- Use explicit transactions only when multiple writes must be atomic.
-- Keep SQL and member-specific mapping inside this component.
+## 7. Data Access and Dependencies
 
-Do not introduce Repository or Unit of Work abstractions by default. Add an abstraction only when a concrete use case demonstrates a need that cannot be handled cleanly by the existing component boundary.
+When shared data-access infrastructure is required, Member may use `SolutionAMA.Base.Database` and Dapper. It must not directly depend on a specific database provider. Provider selection and connection-string configuration belong to the consuming application.
 
-## 7. Proposed Project Structure
+Member does not directly manage Account activity tables or activity-specific persistence structures. Any reference or relationship between the two components must be defined explicitly from a concrete business requirement.
+
+## 8. Proposed Project Structure
 
 ```text
 src/SolutionAMA.Base.Member/
@@ -110,16 +87,16 @@ src/SolutionAMA.Base.Member/
 └─ SolutionAMA.Base.Member.csproj
 ```
 
-This is a proposed starting structure, not a requirement to create empty directories. Add folders alongside the first real types that need them.
+Add folders when real types require them. Do not create empty folders or abstractions for hypothetical future features.
 
-## 8. Implementation Sequence
+## 9. Implementation Principles
 
-1. Confirm the member fields and status model required by the first consuming application.
-2. Define the member model and operation contracts.
-3. Add the Database project reference and implement Dapper-based persistence.
-4. Add unit tests for domain behavior and integration tests for SQL Server persistence.
-5. Document the schema and usage patterns in English and Korean.
+1. Keep the Member public API focused on basic customer information and simple member-specific information.
+2. Do not add email-based external identity or activity-tracking responsibilities to Member.
+3. Design activities and history around Account.
+4. Do not force the Member–Account relationship into an unnecessary parent-child structure.
+5. Implement only the minimum scope required by the consuming application.
 
-## 9. Design Boundary
+## 10. Design Boundary Summary
 
-Member owns member-domain data and operations. Database owns provider-neutral connection infrastructure. Security owns credential-related capabilities. Authorization owns access decisions. The consuming application composes these components into its authentication and business workflows.
+Member manages customer relationships and basic information. Account provides an independent activity-management identity and continuity of activities. Security handles authentication, while Authorization handles access decisions. Consuming applications compose the relationships they need without merging the responsibilities of these components.
