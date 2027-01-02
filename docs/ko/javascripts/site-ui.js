@@ -38,26 +38,23 @@
       }
       nav.innerHTML = '<a href="' + page.en + '" lang="en"' + (language === "en" ? ' aria-current="page"' : "") + '>English</a><span aria-hidden="true">|</span><a href="' + page.ko + '" lang="ko"' + (language === "ko" ? ' aria-current="page"' : "") + '>Korean</a>';
     }
-    const pairedKeys = new Set(["/","/about/","/design/","/projects/","/resources/","/design/solutionama-base/common/","/content-operations/","/content-operations/00-platform-vision-and-operating-principles/","/content-operations/01-project-overview/","/content-operations/02-design-principles/","/content-operations/03-system-architecture/","/content-operations/04-content-structure/","/content-operations/05-multi-site-presentation/","/content-operations/06-github-integration/","/content-operations/07-development-roadmap/","/content-operations/08-motivational-themes-and-practical-content/", ...contentKeys.filter(item => item.startsWith("/content-studio/"))]);
+    // Render the document-level language switch on every documentation page.
+    // The matching page path is preserved across the /en/ and /ko/ sections.
     const content = document.querySelector(".md-content__inner");
     if (content) {
-      const key = currentKey(window.location.pathname);
       let nav = content.querySelector(".solutionama-document-language-switch");
-      if (pairedKeys.has(key)) {
+      const heading = content.querySelector("h1");
+      if (heading) {
         if (!nav) {
-          const heading = content.querySelector("h1");
-          if (heading) {
-            nav = document.createElement("nav");
-            nav.className = "solutionama-document-language-switch";
-            nav.setAttribute("aria-label", "Document language");
-            heading.insertAdjacentElement("afterend", nav);
-          }
+          nav = document.createElement("nav");
+          nav.className = "solutionama-document-language-switch";
+          nav.setAttribute("aria-label", "Document language");
+          heading.insertAdjacentElement("afterend", nav);
         }
-        if (nav) {
-          nav.innerHTML =
-            '<a href="/en' + key + '" lang="en"' + (language === "en" ? ' aria-current="page"' : "") + '>English</a>' +
-            '<a href="/ko' + key + '" lang="ko"' + (language === "ko" ? ' aria-current="page"' : "") + '>Korean</a>';
-        }
+        const key = currentKey(window.location.pathname);
+        nav.innerHTML =
+          '<a href="/en' + key + '" lang="en"' + (language === "en" ? ' aria-current="page"' : "") + '>English</a>' +
+          '<a href="/ko' + key + '" lang="ko"' + (language === "ko" ? ' aria-current="page"' : "") + '>Korean</a>';
       } else if (nav) {
         nav.remove();
       }
