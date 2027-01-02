@@ -61,7 +61,16 @@ The initial member lifecycle uses these four statuses:
 | `suspended` | The member's use of the service is suspended. Member data is retained. |
 | `withdrawn` | The member has withdrawn. The record is retained as withdrawn rather than physically deleted. |
 
-The `status` field represents only the member-domain lifecycle. It must not directly determine whether login is allowed or whether the member may access a particular resource. Concrete status-change operations and allowed transitions will be defined when the implementation contracts are designed.
+The `status` field represents only the member-domain lifecycle. It must not directly determine whether login is allowed or whether the member may access a particular resource. The initial allowed status transitions are:
+
+| Current status | Allowed next status |
+|---|---|
+| `pending` | `active`, `withdrawn` |
+| `active` | `suspended`, `withdrawn` |
+| `suspended` | `active`, `withdrawn` |
+| `withdrawn` | None; it is a terminal state. |
+
+`withdrawn` is irreversible and terminal. No transition is provided to reactivate a withdrawn member. Whether a new registration may reuse the same external identifier (for example, an email address), and how the existing withdrawn record and new member record should be handled if reuse is allowed, must be decided in a separate design that accounts for the unique-index policy.
 
 The exact column set, nullability, length limits, and normalization rules must be finalized in the database schema design before implementation.
 
