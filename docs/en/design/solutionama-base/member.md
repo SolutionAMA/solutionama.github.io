@@ -52,7 +52,18 @@ The internal identifier is the durable key used by the application. The external
 
 The physical table name is `member`. Database identifiers follow lowercase `snake_case` naming.
 
-The exact column set, nullability, length limits, normalization rules, and status values must be finalized in the database schema design before implementation.
+The initial member lifecycle uses these four statuses:
+
+| Status | Meaning |
+|---|---|
+| `pending` | The registration process is in progress. |
+| `active` | The member is in normal active standing. |
+| `suspended` | The member's use of the service is suspended. Member data is retained. |
+| `withdrawn` | The member has withdrawn. The record is retained as withdrawn rather than physically deleted. |
+
+The `status` field represents only the member-domain lifecycle. It must not directly determine whether login is allowed or whether the member may access a particular resource. Concrete status-change operations and allowed transitions will be defined when the implementation contracts are designed.
+
+The exact column set, nullability, length limits, and normalization rules must be finalized in the database schema design before implementation.
 
 ## 5. Initial Domain Scope
 
