@@ -44,6 +44,8 @@ nav:
       - 개요: about/index.md
   - 설계와 개발:
       - 개요: design/index.md
+      - SolutionAMA.Base:
+          - Common 구성 요소 설계: design/solutionama-base/common.md
   - 콘텐츠 운영:
       - 개요: content-operations/index.md
       - 플랫폼 비전 및 운영 원칙: content-operations/00-platform-vision-and-operating-principles.md
