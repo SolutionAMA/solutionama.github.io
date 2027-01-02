@@ -13,7 +13,7 @@
     "/content-operations/01-project-overview/", "/content-operations/02-design-principles/",
     "/content-operations/03-system-architecture/", "/content-operations/04-content-structure/",
     "/content-operations/05-multi-site-presentation/", "/content-operations/06-github-integration/",
-    "/content-operations/07-development-roadmap/", "/content-operations/08-motivational-themes-and-practical-content/", "/content-studio/",
+    "/content-operations/07-development-roadmap/", "/content-operations/08-motivational-themes-and-practical-content/", "/design/solutionama-base/common/", "/content-studio/",
     "/content-studio/00-platform-vision-and-operating-principles/", "/content-studio/01-project-overview/",
     "/content-studio/02-design-principles/", "/content-studio/03-system-architecture/",
     "/content-studio/04-content-structure/", "/content-studio/05-multi-site-presentation/",
@@ -38,7 +38,7 @@
       }
       nav.innerHTML = '<a href="' + page.en + '" lang="en"' + (language === "en" ? ' aria-current="page"' : "") + '>English</a><span aria-hidden="true">|</span><a href="' + page.ko + '" lang="ko"' + (language === "ko" ? ' aria-current="page"' : "") + '>Korean</a>';
     }
-    const pairedKeys = new Set(["/","/about/","/design/","/projects/","/resources/","/content-operations/","/content-operations/00-platform-vision-and-operating-principles/","/content-operations/01-project-overview/","/content-operations/02-design-principles/","/content-operations/03-system-architecture/","/content-operations/04-content-structure/","/content-operations/05-multi-site-presentation/","/content-operations/06-github-integration/","/content-operations/07-development-roadmap/","/content-operations/08-motivational-themes-and-practical-content/", ...contentKeys.filter(item => item.startsWith("/content-studio/"))]);
+    const pairedKeys = new Set(["/","/about/","/design/","/projects/","/resources/","/design/solutionama-base/common/","/content-operations/","/content-operations/00-platform-vision-and-operating-principles/","/content-operations/01-project-overview/","/content-operations/02-design-principles/","/content-operations/03-system-architecture/","/content-operations/04-content-structure/","/content-operations/05-multi-site-presentation/","/content-operations/06-github-integration/","/content-operations/07-development-roadmap/","/content-operations/08-motivational-themes-and-practical-content/", ...contentKeys.filter(item => item.startsWith("/content-studio/"))]);
     const content = document.querySelector(".md-content__inner");
     if (content) {
       const key = currentKey(window.location.pathname);
