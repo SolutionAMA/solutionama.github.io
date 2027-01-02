@@ -47,6 +47,8 @@ jobs:
           test -f site/ko/index.html
           test -f site/en/about/index.html
           test -f site/ko/about/index.html
+          test -f site/en/design/solutionama-base/common/index.html
+          test -f site/ko/design/solutionama-base/common/index.html
           grep -q "Select Your Language" site/index.html
           grep -q "About SolutionAMA" site/en/about/index.html
           grep -q "SolutionAMA 소개" site/ko/about/index.html
