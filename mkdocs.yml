@@ -46,6 +46,7 @@ nav:
       - Overview: design/index.md
       - SolutionAMA.Base:
           - Common Component Design: design/solutionama-base/common.md
+          - Member Component Design: design/solutionama-base/member.md
   - Content Operations:
       - Overview: content-operations/index.md
       - Platform Vision & Operating Principles: content-operations/00-platform-vision-and-operating-principles.md
